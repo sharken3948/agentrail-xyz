@@ -1,0 +1,15 @@
+# Deploy scope: upload only app source. Vercel reinstalls deps and rebuilds.
+# Large local/non-build artifacts (gitignored locally; must also be kept out of the upload):
+node_modules
+.next
+.vercel
+.git
+.git-local
+.agentrail
+.npm-cache
+screenshots
+*.log
+
+# Never upload local secrets (Vercel also ignores .env*.local by default):
+.env
+.env.*

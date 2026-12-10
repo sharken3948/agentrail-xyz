@@ -1,0 +1,28 @@
+# Agentrail PostgreSQL setup and recovery
+
+Use a dedicated Supabase PostgreSQL project per environment. Keep the `agentrail` schema out of the Supabase Data API. Do not add a Storage bucket for proof reports. All state stays on the writable PostgreSQL primary.
+
+## Apply to an approved database
+
+1. Use the database owner or an equivalent migration role on a direct or session connection. Apply [the initial migration](../supabase/migrations/20261121205902_agentrail_postgres.sql) through the approved migration process. For a fresh disposable cluster, apply it with `psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261121205902_agentrail_postgres.sql` using an authenticated administrator session. The SQL creates the private schema, report tables, indexes and functions, and an initially disabled `agentrail_runtime` role.
+2. Set a unique password interactively with `\password agentrail_runtime` in `psql` and run `ALTER ROLE agentrail_runtime LOGIN;`. Store only the runtime credential in Vercel. The migration owner remains separate. The runtime role can execute the granted private routines, including queue and refund reads when those migrations are installed. It has no direct table access or report-pause privileges. These routines accept a namespace argument, so use separate database projects and credentials for environment isolation.
+3. Populate the environment-specific namespace in the same database as the reports. As the owner, run the equivalent of the example below once with the chosen namespace. If the row is absent, generation remains paused. Preserve the existing counters on subsequent runs.
+
+   ```sql
+   insert into agentrail.report_policy (namespace)
+   values ('agentrail-stage')
+   on conflict (namespace) do nothing;
+   ```
+
+4. Configure a transaction-pooler URL such as `postgresql://agentrail_runtime.PROJECT_REF:PASSWORD@POOLER_HOST:6543/postgres`. Use the hostname and project reference from the dedicated project's Connect panel. Keep the credential server-only. Select a nearby Vercel Functions region and verify TLS against the actual pooler. Use the server-scoped PEM setting if the pooler requires its own trust chain. The adapter uses at most two connections per warm function instance, disables named prepared statements, uses short idle and connection deadlines, and caps application and SQL operation time. Supavisor still needs a budget for total concurrent pooler clients. [Supabase connection modes](https://supabase.com/docs/guides/database/connecting-to-postgres)
+
+## Pause, monitor, restore
+
+- Pause generation as the owner with `update agentrail.report_policy set generation_open = false where namespace = 'agentrail-stage';`. For a sustained shutdown also turn off the hosted feature flag and retire any active deployment that still enables it. The report write serializes against the pause. Already-admitted reads may continue. A missing control row also pauses writes.
+- Report envelopes are immutable by digest and counted once in the transaction that stores them. The application verifies the report content on write and retrieval. Counters measure envelope bytes and exclude database overhead. Admission, challenge, and idempotency expirations use the database clock. Routine state updates prune expired records in bounded batches. Account for database growth and monitor expired-row backlog and available connections.
+- Back up the database and restore to a separate disposable project or local instance. Use the backup/export mechanism supported by the chosen plan and verify the resulting snapshot. Keep the restored namespace closed, reassert pause, and compare canonical digests, report counts and bytes. Verify roles and routine grants after restore. Supabase daily backups omit passwords for custom roles. Reset `agentrail_runtime` with `\password agentrail_runtime` over an administrator connection, and update the server-only `AGENTRAIL_DATABASE_URL` with the restored project’s transaction pooler and new credential. Before reopening, connect through that pooler as `agentrail_runtime` with TLS certificate and hostname verification and successfully call `agentrail.read_record` for `hosted-reports:control` in the restored namespace. Require the result to be `paused`. Keep protected endpoints closed through the maximum challenge lifetime and reconcile restored replay-sensitive records before allowing new work. Never reset counters to recover availability. [Supabase database backups](https://supabase.com/docs/guides/platform/backups)
+- Roll back an application release with a previously tested PostgreSQL-compatible artifact while the affected features are closed. Preserve database rows and use forward-compatible database changes. For a rollback across this first migration, keep protected features closed and retain a backup. Restoring a database snapshot is a separately authorized operation. A storage timeout can leave an ambiguous commit. Retry with the same idempotency key and investigate missing completed reports rather than silently regenerating them.
+
+## Local database verification
+
+The normal test suite skips the PostgreSQL integration case unless `AGENTRAIL_TEST_POSTGRES_URL` points to a fresh dedicated loopback database named `agentrail_test`. Use a disposable PostgreSQL cluster with an administrative login and a local authentication configuration that lets the test connect as the role it creates. The test applies the migration itself. Discard the test cluster after the run. The test exercises independent connections, concurrent and expired writes, replay, single-use challenges, pause and quotas. Verify Supavisor, hosted recovery and platform ingress separately.

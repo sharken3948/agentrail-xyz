@@ -1,0 +1,41 @@
+{
+  "mode": "historical-offline-fixture",
+  "checkpoint": {
+    "wallet": "0xb7ee3ec90520b34099e9b015640a97180c339772",
+    "header": {
+      "block": 56537970,
+      "hash": "0xcececececececececececececececececececececececececececececececece"
+    },
+    "bindings": {
+      "29501": "0xb7ee3ec90520b34099e9b015640a97180c339772"
+    },
+    "inventory": {},
+    "versions": {
+      "catalog_sha256": "6a52ed40bd977be6f0f2aff8732b9fdbadd1905e873519a26d8d17966b18d3f5",
+      "classifier_sha256": "e12496881e02abf8810cb472cdae759d8450aba53496032e28c56a14fd015b0e"
+    }
+  },
+  "target": {
+    "block": 56538052,
+    "hash": "0x068014957060975637f1587edc68c790961358cfbf8e462d86c4e82221c958a2"
+  },
+  "totals": {
+    "buys": 1,
+    "sells": 1,
+    "pricedSales": 1,
+    "realizedRaw": "-1578999",
+    "volumeRaw": "508421001"
+  },
+  "trades": [
+    {
+      "transaction": "0xad6d3ed07a378fd808850b22bcf5f051052af074b6372bf79e3fc8c65cbebce6",
+      "block": 56537971,
+      "side": "BUY"
+    },
+    {
+      "transaction": "0x8b01a9aee43697b4997a329fa0bf2d39e3f769efa0866d53a77257549f017064",
+      "block": 56538052,
+      "side": "SELL"
+    }
+  ]
+}

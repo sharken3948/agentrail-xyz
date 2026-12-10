@@ -1,0 +1,741 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agentrail Proof Report API",
+    "version": "1.0.0",
+    "description": "Read-only Base Mainnet evidence. Generation saves a local snapshot. Verification checks integrity and report consistency without chain replay, issuer authentication, or completeness guarantees."
+  },
+  "servers": [{"url": "/"}],
+  "paths": {
+    "/api/v1/proof-reports/generate": {
+      "post": {
+        "operationId": "generateProofReport",
+        "summary": "Generate a bounded Base wallet proof report",
+        "description": "The 2,048-byte JSON body limit and generation budget also apply to the original generator. When payment gating is enabled, the operation uses x402 v2 exact on Base.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Use a random key per intended request. Successful requests replay for 24 hours.",
+            "schema": {"type": "string", "pattern": "^[A-Za-z0-9._~-]{8,128}$"}
+          },
+          {
+            "name": "PAYMENT-SIGNATURE",
+            "in": "header",
+            "required": false,
+            "description": "Base64-encoded x402 v2 PaymentPayload from the stock exact EVM client, with the quote-specific recipient and client-generated EIP-3009 nonce.",
+            "schema": {"type": "string", "maxLength": 8192}
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/GenerateRequest"},
+              "examples": {
+                "audit": {"value": {"wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31", "source": "audit"}},
+                "bounded": {
+                  "value": {
+                    "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+                    "source": "live",
+                    "from": "59089802",
+                    "to": "59089802"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Report created.",
+            "headers": {"Location": {"description": "Relative JSON export URL.", "schema": {"type": "string"}},
+              "PAYMENT-RESPONSE": {"description": "Base64-encoded x402 v2 settlement response in paid mode.", "schema": {"type": "string"}},
+              "Idempotency-Replayed": {"description": "Present on successful replay.", "schema": {"const": "true"}}},
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GenerateResponse"}}}
+          },
+          "400": {
+            "description": "Invalid input or missing live bounds.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "402": {
+            "description": "Payment required, authorization rejected, or settlement definitively rejected.",
+            "headers": {
+              "PAYMENT-REQUIRED": {"description": "Base64-encoded x402 v2 PaymentRequired quote.", "schema": {"type": "string"}},
+              "Agentrail-Payment-Recovery": {"description": "Opaque reference to retain for settlement recovery.", "schema": {"type": "string"}},
+              "PAYMENT-RESPONSE": {"description": "Base64-encoded x402 v2 rejected settlement response, if applicable.", "schema": {"type": "string"}}
+            },
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "The origin or required pilot access was rejected.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Reviewed audit sample missing.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "408": {
+            "description": "Request body exceeded the three-second read deadline.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "409": {
+            "description": "Generation is in progress or the idempotency key or payment is bound to another request.",
+            "headers": {"Retry-After": {"description": "Advisory wait when generation is in progress.", "schema": {"type": "integer"}}},
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "413": {
+            "description": "Generation body too large.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "415": {
+            "description": "Use application/json.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Range is outside finalized coverage.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "429": {
+            "description": "Admission, concurrency, or daily generation limit reached.",
+            "headers": {
+              "Retry-After": {"description": "Seconds to wait before retrying.", "schema": {"type": "integer", "minimum": 0}}
+            },
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "A beta feature is disabled, report generation is paused, or a dependency is unavailable. If a prior payment is pending, keep the original request, authorization and recovery reference.",
+            "headers": {
+              "Agentrail-Payment-Recovery": {"description": "Opaque reference for the original payment attempt, when available.", "schema": {"type": "string"}},
+              "PAYMENT-RESPONSE": {"description": "Base64-encoded x402 v2 pending settlement response, when the transaction is known.", "schema": {"type": "string"}}
+            },
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "507": {
+            "description": "The report count or stored-byte budget has been reached.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/api/v1/proof-reports/{hash}": {
+      "get": {
+        "operationId": "retrieveProofReport",
+        "summary": "Retrieve a stored report by content hash",
+        "parameters": [{"name": "hash", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/ContentHash"}}],
+        "responses": {
+          "200": {
+            "description": "Stored report.",
+            "headers": {"Content-Disposition": {"description": "Attachment filename.", "schema": {"type": "string"}}},
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Envelope"}}}
+          },
+          "400": {
+            "description": "Invalid digest syntax.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "404": {
+            "description": "Report missing.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "429": {
+            "description": "Admission or concurrency limit reached.",
+            "headers": {
+              "Retry-After": {"description": "Seconds to wait before retrying.", "schema": {"type": "integer", "minimum": 0}}
+            },
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "503": {
+            "description": "Stored report unreadable or invalid.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    },
+    "/api/v1/proof-reports/verify": {
+      "post": {
+        "operationId": "verifyProofReport",
+        "summary": "Verify a submitted report against a trusted digest",
+        "description": "Send compact JSON within 131,200 UTF-8 bytes. The service checks SHA-256 and recomputes derived report fields from included observations.",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/VerifyRequest"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Integrity and v1 consistency passed.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/VerifyResponse"}}}
+          },
+          "400": {
+            "description": "Invalid request wrapper.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "403": {
+            "description": "Browser Origin differs from the service origin.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "408": {
+            "description": "Request body exceeded the three-second read deadline.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "413": {
+            "description": "Verification body too large.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "415": {
+            "description": "Use application/json.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "422": {
+            "description": "Digest mismatch or failed v1 consistency checks.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          },
+          "429": {
+            "description": "Admission or concurrency limit reached.",
+            "headers": {
+              "Retry-After": {"description": "Seconds to wait before retrying.", "schema": {"type": "integer", "minimum": 0}}
+            },
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContentHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "GenerateRequest": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["wallet", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "wallet": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$",
+                "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+              },
+              "source": {"const": "audit"},
+              "agentId": {"type": "string", "pattern": "^[0-9]{1,78}$"},
+              "includeIdentity": {"type": "boolean"}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["wallet", "source", "from", "to"],
+            "additionalProperties": false,
+            "properties": {
+              "wallet": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$",
+                "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+              },
+              "source": {"const": "live"},
+              "to": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+              "agentId": {"type": "string", "pattern": "^[0-9]{1,78}$"},
+              "includeIdentity": {"type": "boolean"},
+              "from": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}
+            }
+          }
+        ],
+        "description": "Live bounds are inclusive, at most 2,000 blocks, and must end at or below the finalized head. Audit uses a fixed sample with unknown historical coverage. Optional agentId is a uint256 decimal string."
+      },
+      "Settlement": {
+        "type": "object",
+        "required": ["raw", "logIndex", "swapLogIndex"],
+        "additionalProperties": false,
+        "properties": {
+          "raw": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"},
+          "logIndex": {"type": "integer", "minimum": 0},
+          "swapLogIndex": {"type": "integer", "minimum": 0}
+        }
+      },
+      "Asset": {
+        "type": "object",
+        "required": ["address", "symbol"],
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+          },
+          "symbol": {"type": "string"}
+        }
+      },
+      "Observation": {
+        "type": "object",
+        "required": [
+          "hash",
+          "block",
+          "blockHash",
+          "logIndex",
+          "asset",
+          "stockRaw",
+          "confirmed",
+          "classification",
+          "reason",
+          "settlement",
+          "venue",
+          "timestamp",
+          "executionFee",
+          "l1Fee"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "hash": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+          "block": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+          "blockHash": {"anyOf": [{"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"}, {"type": "null"}]},
+          "logIndex": {"type": "integer", "minimum": 0},
+          "asset": {"$ref": "#/components/schemas/Asset"},
+          "stockRaw": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"},
+          "confirmed": {"type": "boolean"},
+          "classification": {"enum": ["buy", "sell", "transfer", "unclassified"]},
+          "reason": {"type": "string"},
+          "settlement": {"anyOf": [{"$ref": "#/components/schemas/Settlement"}, {"type": "null"}]},
+          "venue": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": ["pool", "factory"],
+                "additionalProperties": false,
+                "properties": {
+                  "pool": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$",
+                    "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+                  },
+                  "factory": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$",
+                    "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+                  }
+                }
+              },
+              {"type": "null"}
+            ]
+          },
+          "timestamp": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]},
+          "executionFee": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"}, {"type": "null"}]},
+          "l1Fee": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"}, {"type": "null"}]}
+        }
+      },
+      "ScanScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["source"],
+            "additionalProperties": false,
+            "properties": {
+              "source": {"const": "audit"},
+              "selection": {
+                "type": "object",
+                "description": "Optional filter for reviewed receipts. The inclusive bounds do not assert continuous coverage.",
+                "required": ["asset", "from", "to"],
+                "additionalProperties": false,
+                "properties": {
+                  "asset": {"$ref": "#/components/schemas/Asset"},
+                  "from": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+                  "to": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["from", "to", "source", "finalizedHead", "windows", "stop"],
+            "additionalProperties": false,
+            "properties": {
+              "from": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+              "to": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+              "source": {"const": "live"},
+              "finalizedHead": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+              "windows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["from", "to", "matchingLogs", "analyzedLogs", "discardedLogs"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+                    "to": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+                    "matchingLogs": {"type": "integer", "minimum": 0},
+                    "analyzedLogs": {"type": "integer", "minimum": 0},
+                    "discardedLogs": {"type": "integer", "minimum": 0}
+                  }
+                },
+                "maxItems": 4
+              },
+              "stop": {"enum": [null, "page-limit", "deadline", "upstream", "limited", "dense", "window-changed"]}
+            }
+          }
+        ]
+      },
+      "Coverage": {
+        "type": "object",
+        "required": [
+          "scope",
+          "providerCompleteness",
+          "observedTransactions",
+          "receiptConfirmed",
+          "transferOnly",
+          "unclassified",
+          "conflicts",
+          "discardedLogs",
+          "traversalComplete",
+          "requestedBlocks",
+          "fullyTraversedBlocks"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "scope": {"$ref": "#/components/schemas/ScanScope"},
+          "providerCompleteness": {"const": "unknown"},
+          "observedTransactions": {"type": "integer", "minimum": 0},
+          "receiptConfirmed": {"type": "integer", "minimum": 0},
+          "transferOnly": {"type": "integer", "minimum": 0},
+          "unclassified": {"type": "integer", "minimum": 0},
+          "conflicts": {"type": "integer", "minimum": 0},
+          "discardedLogs": {"anyOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+          "traversalComplete": {"type": "boolean"},
+          "requestedBlocks": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]},
+          "fullyTraversedBlocks": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]}
+        }
+      },
+      "Ownership": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["status"],
+            "additionalProperties": false,
+            "properties": {"status": {"enum": ["unverified", "unavailable"]}}
+          },
+          {
+            "type": "object",
+            "required": ["status", "evidence"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {"const": "verified"},
+              "evidence": {
+                "type": "object",
+                "required": ["method", "block", "verifiedAt"],
+                "additionalProperties": false,
+                "properties": {
+                  "method": {"enum": ["eip191", "erc1271"]},
+                  "block": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]},
+                  "verifiedAt": {"type": "string", "format": "date-time"}
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Registry": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["status"],
+            "additionalProperties": false,
+            "properties": {"status": {"enum": ["not-requested", "invalid"]}}
+          },
+          {
+            "type": "object",
+            "required": ["status", "id"],
+            "additionalProperties": false,
+            "properties": {"status": {"const": "unavailable"}, "id": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"}}
+          },
+          {
+            "type": "object",
+            "required": ["status", "id", "block"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {"const": "missing"},
+              "id": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"},
+              "block": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}
+            }
+          },
+          {
+            "type": "object",
+            "required": ["status", "id", "block", "owner", "registeredWallet"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {"enum": ["matched", "mismatch", "wallet-unset", "wallet-unavailable"]},
+              "id": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"},
+              "block": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+              "owner": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$",
+                "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+              },
+              "registeredWallet": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$",
+                    "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+                  },
+                  {"type": "null"}
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "Identity": {
+        "type": "object",
+        "required": ["ownership", "claim", "registry"],
+        "additionalProperties": false,
+        "properties": {
+          "ownership": {"$ref": "#/components/schemas/Ownership"},
+          "claim": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": ["name", "description", "agentId", "claimedAt"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {"type": "string"},
+                  "description": {"type": "string"},
+                  "agentId": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,77})$"}, {"type": "null"}]},
+                  "claimedAt": {"type": "string", "format": "date-time"}
+                }
+              },
+              {"type": "null"}
+            ]
+          },
+          "registry": {"$ref": "#/components/schemas/Registry"}
+        }
+      },
+      "Performance": {
+        "type": "object",
+        "required": [
+          "buys",
+          "sells",
+          "settlementToken",
+          "grossUsdcRaw",
+          "activeBlocks",
+          "activeDays",
+          "firstTradeBlock",
+          "lastTradeBlock",
+          "tradesPerActiveBlock",
+          "tradesPerThousandBlocks",
+          "unclassifiedRatio",
+          "assets",
+          "fees",
+          "realizedPnl"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "buys": {"type": "integer", "minimum": 0},
+          "sells": {"type": "integer", "minimum": 0},
+          "settlementToken": {
+            "type": "object",
+            "required": ["symbol", "address", "decimals"],
+            "additionalProperties": false,
+            "properties": {
+              "symbol": {"const": "USDC"},
+              "address": {"const": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"},
+              "decimals": {"const": 6}
+            }
+          },
+          "grossUsdcRaw": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,79})$"},
+          "activeBlocks": {"type": "integer", "minimum": 0},
+          "activeDays": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["day", "count"],
+              "additionalProperties": false,
+              "properties": {"day": {"type": "string", "format": "date"}, "count": {"type": "integer", "minimum": 0}}
+            }
+          },
+          "firstTradeBlock": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]},
+          "lastTradeBlock": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]},
+          "tradesPerActiveBlock": {"anyOf": [{"type": "number", "minimum": 0}, {"type": "null"}]},
+          "tradesPerThousandBlocks": {"anyOf": [{"type": "number", "minimum": 0}, {"type": "null"}]},
+          "unclassifiedRatio": {"anyOf": [{"type": "number", "minimum": 0}, {"type": "null"}]},
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["symbol", "address", "buys", "sells", "buyUsdc", "sellUsdc", "grossUsdc", "volumeShareBasisPoints"],
+              "additionalProperties": false,
+              "properties": {
+                "symbol": {"type": "string"},
+                "address": {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$",
+                  "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+                },
+                "buys": {"type": "integer", "minimum": 0},
+                "sells": {"type": "integer", "minimum": 0},
+                "buyUsdc": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,79})$"},
+                "sellUsdc": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,79})$"},
+                "grossUsdc": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,79})$"},
+                "volumeShareBasisPoints": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "fees": {
+            "type": "object",
+            "required": ["execution", "l1"],
+            "additionalProperties": false,
+            "properties": {
+              "execution": {
+                "type": "object",
+                "required": ["count", "wei"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": {"type": "integer", "minimum": 0},
+                  "wei": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,79})$"}, {"type": "null"}]}
+                }
+              },
+              "l1": {
+                "type": "object",
+                "required": ["count", "wei"],
+                "additionalProperties": false,
+                "properties": {
+                  "count": {"type": "integer", "minimum": 0},
+                  "wei": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,79})$"}, {"type": "null"}]}
+                }
+              }
+            }
+          },
+          "realizedPnl": {"const": "Insufficient verified history"}
+        }
+      },
+      "ProofReport": {
+        "type": "object",
+        "required": [
+          "schema",
+          "version",
+          "chainId",
+          "wallet",
+          "snapshot",
+          "identity",
+          "coverage",
+          "observations",
+          "verifiedTrades",
+          "unclassified",
+          "performance",
+          "autonomousExecution",
+          "limitations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "schema": {"const": "agentrail.proof-report"},
+          "version": {"const": 1},
+          "chainId": {"const": 8453},
+          "wallet": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$",
+            "description": "Nonzero Base address. Mixed-case input must pass checksum validation."
+          },
+          "snapshot": {
+            "type": "object",
+            "required": ["generatedAt", "latestObservedBlock", "latestObservedTimestamp"],
+            "additionalProperties": false,
+            "properties": {
+              "generatedAt": {"type": "string", "format": "date-time"},
+              "latestObservedBlock": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]},
+              "latestObservedTimestamp": {"anyOf": [{"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"}, {"type": "null"}]}
+            }
+          },
+          "identity": {"anyOf": [{"$ref": "#/components/schemas/Identity"}, {"type": "null"}]},
+          "coverage": {"$ref": "#/components/schemas/Coverage"},
+          "observations": {"type": "array", "items": {"$ref": "#/components/schemas/Observation"}, "maxItems": 48},
+          "verifiedTrades": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["hash", "logIndex"],
+              "additionalProperties": false,
+              "properties": {
+                "hash": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+                "logIndex": {"type": "integer", "minimum": 0}
+              }
+            },
+            "maxItems": 48
+          },
+          "unclassified": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["hash", "block", "reasons"],
+              "additionalProperties": false,
+              "properties": {
+                "hash": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$"},
+                "block": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,13})$"},
+                "reasons": {"type": "array", "items": {"type": "string"}}
+              }
+            },
+            "maxItems": 48
+          },
+          "performance": {"$ref": "#/components/schemas/Performance"},
+          "autonomousExecution": {"const": "unverified"},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "Envelope": {
+        "type": "object",
+        "required": ["contentHash", "report"],
+        "additionalProperties": false,
+        "properties": {
+          "contentHash": {"$ref": "#/components/schemas/ContentHash"},
+          "report": {"$ref": "#/components/schemas/ProofReport"}
+        }
+      },
+      "GenerateResponse": {
+        "type": "object",
+        "required": ["envelope", "links"],
+        "additionalProperties": false,
+        "properties": {
+          "envelope": {"$ref": "#/components/schemas/Envelope"},
+          "links": {
+            "type": "object",
+            "required": ["page", "json"],
+            "additionalProperties": false,
+            "properties": {
+              "page": {"type": "string", "format": "uri-reference"},
+              "json": {"type": "string", "format": "uri-reference"}
+            }
+          }
+        }
+      },
+      "VerifyRequest": {
+        "type": "object",
+        "required": ["expectedHash", "envelope"],
+        "additionalProperties": false,
+        "properties": {
+          "expectedHash": {"$ref": "#/components/schemas/ContentHash"},
+          "envelope": {"$ref": "#/components/schemas/Envelope"}
+        }
+      },
+      "VerifyResponse": {
+        "type": "object",
+        "required": ["valid", "contentHash", "verification", "chainReplayed", "providerCompleteness"],
+        "additionalProperties": false,
+        "properties": {
+          "valid": {"const": true},
+          "contentHash": {"$ref": "#/components/schemas/ContentHash"},
+          "verification": {"const": "sha256-and-v1-consistency"},
+          "chainReplayed": {"const": false},
+          "providerCompleteness": {"const": "unknown"}
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message"],
+            "additionalProperties": false,
+            "properties": {"code": {"type": "string"}, "message": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}

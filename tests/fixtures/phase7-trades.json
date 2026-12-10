@@ -1,0 +1,523 @@
+[
+  {
+    "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+    "hash": "0xb78ac735aeb5dfc2e1887a2c66e5c3500fe7ebc8be38f673d974987424a36d64",
+    "block": 59114018,
+    "to": "0x136fa0014ae457d43f38c0b89a041249489bb74f",
+    "from": "0x03a76cd88814c9fcf57d12d7c1c0e2969e613e31",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x44016e1019c99997ee28dfa6dbb347e0851f8c9350576fbb5a01a05efe4545bc",
+    "input": "0xfe1efd610000000000000000000000002836e062a3fe75943a7f4a552e2365b98e414e75000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007b8d6400000000000000000000000000000000000000005c94cd8bf559c0000000000000000000000000000000000000000000000000000000000069d4c447c12e7f83000000000000000000000000000000000000000000000000000000006afdba44",
+    "events": [
+      {
+        "index": 118,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x2836e062a3fe75943a7F4A552E2365b98E414E75",
+          "to": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+          "value": "61771180"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 119,
+        "address": "0xb200000000000000000000397293cb8cda9a10c5",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+          "to": "0x2836e062a3fe75943a7F4A552E2365b98E414E75",
+          "value": "8097124"
+        },
+        "asset": "SNDKc"
+      },
+      {
+        "index": 120,
+        "address": "0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x136Fa0014ae457D43F38c0B89a041249489Bb74F",
+          "recipient": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+          "amount0": "-61771180",
+          "amount1": "8097124",
+          "sqrtPriceX96": "28646915958214214806847074030",
+          "liquidity": "1347524928932",
+          "tick": -20347
+        }
+      }
+    ],
+    "pool": {
+      "address": "0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb200000000000000000000397293Cb8cda9a10c5",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+    "hash": "0x5f85cd67127f023c96e2a51cc0abd748ae01dba22045e4ee9d9af994982cd564",
+    "block": 59089802,
+    "to": "0x136fa0014ae457d43f38c0b89a041249489bb74f",
+    "from": "0x03a76cd88814c9fcf57d12d7c1c0e2969e613e31",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x373aedf30bfdb61fe51733a8cfc67d0cafc4482e06e83d6c4dae44d5ba0a5fbd",
+    "input": "0xfe1efd6100000000000000000000000066dcd42e6314b287110922ae36cb2a8bdeecc1530000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000fcb35970000000000000000000000000000000000000001052e9164889aa000000000000000000000000000000000000000000000000000000000000e6fb13f83cfafe9000000000000000000000000000000000000000000000000000000006afda759",
+    "events": [
+      {
+        "index": 127,
+        "address": "0xb2000000000000000000004884b426556b92883d",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "to": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+          "value": "275687753"
+        },
+        "asset": "MSTRc"
+      },
+      {
+        "index": 128,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+          "to": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "value": "264975767"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 129,
+        "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x136Fa0014ae457D43F38c0B89a041249489Bb74F",
+          "recipient": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+          "amount0": "264975767",
+          "amount1": "-275687753",
+          "sqrtPriceX96": "80833525637199931305228792601",
+          "liquidity": "8523026861229",
+          "tick": 401
+        }
+      }
+    ],
+    "pool": {
+      "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb2000000000000000000004884b426556b92883d",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+    "hash": "0x342556644e04b63839167b007c908d50250dc58b626965019dcbe3137db410cd",
+    "block": 59111813,
+    "to": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+    "from": "0xf535de8094b96da845c0f10d34758f09466b75be",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0xeb55a55586ce2ab782b648bbda95914d61c3df87bd8fea87afc9a083467b3adf",
+    "input": "0xa026383e000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000b2000000000000000000004884b426556b92883d000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000f535de8094b96da845c0f10d34758f09466b75be000000000000000000000000000000000000000000000000000000006afdb8f900000000000000000000000000000000000000000000000000000000014931420000000000000000000000000000000000000000000000000000000001631ecd0000000000000000000000000000000000000000000000000000000000000000",
+    "events": [
+      {
+        "index": 285,
+        "address": "0xb2000000000000000000004884b426556b92883d",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "to": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+          "value": "23342595"
+        },
+        "asset": "MSTRc"
+      },
+      {
+        "index": 286,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+          "to": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "value": "21573954"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 287,
+        "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418",
+          "recipient": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+          "amount0": "21573954",
+          "amount1": "-23342595",
+          "sqrtPriceX96": "82547990345351830791752697611",
+          "liquidity": "873686261160",
+          "tick": 821
+        }
+      }
+    ],
+    "pool": {
+      "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb2000000000000000000004884b426556b92883d",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+    "hash": "0xcd24db56930566afb0e1e48b1fe31cebd9f4c230d0ca670ca9b023a2bc6aa748",
+    "block": 59113768,
+    "to": "0x1ab46b0b1bc5b20f81eb5695835d60a02b8ced39",
+    "from": "0x7baa0a1c05eeafa8ff2e5a0dd693cb9ef81e3596",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x11acf5c60b8067792a28bd650fa29d68a133c600b4c6c4e433585fe5b4a90904",
+    "input": "0x98269401000000000000000000000000000000000000000000000000000000004112c87000000000000000000000000000000000000000010a8605254036024b203f3e9b00000000000000000000000000000000000000010a97154caf6f83ac3c00fd2b",
+    "events": [
+      {
+        "index": 21,
+        "address": "0xb2000000000000000000004884b426556b92883d",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "to": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+          "value": "1091750000"
+        },
+        "asset": "MSTRc"
+      },
+      {
+        "index": 22,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+          "to": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "value": "1007316523"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 23,
+        "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x1aB46B0b1bc5B20F81EB5695835d60a02b8cED39",
+          "recipient": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+          "amount0": "1007316523",
+          "amount1": "-1091750000",
+          "sqrtPriceX96": "82487342329405802643851006304",
+          "liquidity": "3494191486956",
+          "tick": 806
+        }
+      }
+    ],
+    "pool": {
+      "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb2000000000000000000004884b426556b92883d",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+    "hash": "0x9c2e39de80f3a209b9cbbee30007acf27cd9270a36f233a5cea034bd9e32f879",
+    "block": 59089038,
+    "to": "0x1ab46b0b1bc5b20f81eb5695835d60a02b8ced39",
+    "from": "0x7baa0a1c05eeafa8ff2e5a0dd693cb9ef81e3596",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x45703959572295802652413a7898194cde588e3dfd7415916266db6512789656",
+    "input": "0x9826940100000000000000000000000000000000000000000000000000000000472929c0000000000000000000000000000000000000000105ab9188f5ad6d002ab55f5c000000000000000000000000000000000000000105bc531940a26df334c5cf96",
+    "events": [
+      {
+        "index": 1,
+        "address": "0xb2000000000000000000004884b426556b92883d",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "to": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+          "value": "1193880000"
+        },
+        "asset": "MSTRc"
+      },
+      {
+        "index": 2,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+          "to": "0x66DCd42E6314B287110922AE36cB2a8bdEECc153",
+          "value": "1143735334"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 3,
+        "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x1aB46B0b1bc5B20F81EB5695835d60a02b8cED39",
+          "recipient": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+          "amount0": "1143735334",
+          "amount1": "-1193880000",
+          "sqrtPriceX96": "80992816132031251789906466850",
+          "liquidity": "2721969362241",
+          "tick": 440
+        }
+      }
+    ],
+    "pool": {
+      "address": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb2000000000000000000004884b426556b92883d",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+    "hash": "0xa92ee030d912c30b05dcf0ba9722477d0179c9a30e2ba0e0ef23e67f2e1bed45",
+    "block": 59112754,
+    "to": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+    "from": "0xb56caf78764fe612ae73a8d7836d611fe324e32e",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x3fdacafbd9c7c2896e938ef53beea6195ddda6e2cd352fa381510add27ec19b2",
+    "input": "0xa026383e000000000000000000000000b2000000000000000000007b9fcbd005511acbd5000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000b56caf78764fe612ae73a8d7836d611fe324e32e000000000000000000000000000000000000000000000000000000006afdb9b500000000000000000000000000000000000000000000000000000000112a8800000000000000000000000000000000000000000000000000000000001847dd3a0000000000000000000000000000000000000000000000000000000000000000",
+    "events": [
+      {
+        "index": 52,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0x880dB7Dda4407D99508574E680d067D1164B3cFE",
+          "to": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+          "value": "407777698"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 53,
+        "address": "0xb2000000000000000000007b9fcbd005511acbd5",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+          "to": "0x880dB7Dda4407D99508574E680d067D1164B3cFE",
+          "value": "288000000"
+        },
+        "asset": "SPCXc"
+      },
+      {
+        "index": 54,
+        "address": "0x880db7dda4407d99508574e680d067d1164b3cfe",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418",
+          "recipient": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+          "amount0": "-407777698",
+          "amount1": "288000000",
+          "sqrtPriceX96": "66506089854570678361263680415",
+          "liquidity": "4391447626224",
+          "tick": -3501
+        }
+      }
+    ],
+    "pool": {
+      "address": "0x880db7dda4407d99508574e680d067d1164b3cfe",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb2000000000000000000007b9fcbd005511aCBd5",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+    "hash": "0x65ef28aecb8851c93c7c498e0b81e958d5cbfb2110952feb784b10eea2d6a218",
+    "block": 59085794,
+    "to": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+    "from": "0xb56caf78764fe612ae73a8d7836d611fe324e32e",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x95494eb2c061d2db873ede1c3511afcfab90584bd088ebd0f660509d59416786",
+    "input": "0xa026383e000000000000000000000000b20000000000000000000078ee7ce2fe4908108c000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000b56caf78764fe612ae73a8d7836d611fe324e32e000000000000000000000000000000000000000000000000000000006afda4a5000000000000000000000000000000000000000000000000000000000ed770400000000000000000000000000000000000000000000000000000000017a380b10000000000000000000000000000000000000000000000000000000000000000",
+    "events": [
+      {
+        "index": 3,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+          "to": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+          "value": "397154790"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 4,
+        "address": "0xb20000000000000000000078ee7ce2fe4908108c",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+          "to": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+          "value": "249000000"
+        },
+        "asset": "NVDAc"
+      },
+      {
+        "index": 5,
+        "address": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418",
+          "recipient": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+          "amount0": "-397154790",
+          "amount1": "249000000",
+          "sqrtPriceX96": "62725164049543625591606453733",
+          "liquidity": "24155829264518",
+          "tick": -4672
+        }
+      }
+    ],
+    "pool": {
+      "address": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb20000000000000000000078ee7ce2fE4908108C",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+    "hash": "0x8828482b6565811d5bff9566884ba5b9dbe65f7b3575e972b98f9dc57abc264f",
+    "block": 59113594,
+    "to": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+    "from": "0xd0e2f1c6b4d604da32ae5831e616d6553efdcc7f",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x7e8b1d41c965342f43ba94ae52ed50e870c1291ee23e5b781ba7e0dbfecaf290",
+    "input": "0xa026383e000000000000000000000000b20000000000000000000078ee7ce2fe4908108c000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000d0e2f1c6b4d604da32ae5831e616d6553efdcc7f000000000000000000000000000000000000000000000000000000006afdb9e7000000000000000000000000000000000000000000000000000000008904588c00000000000000000000000000000000000000000000000000000000d405d0350000000000000000000000000000000000000000000000000000000000000000",
+    "events": [
+      {
+        "index": 26,
+        "address": "0x382409fad8503fbcdbb27a4211551fa03e884078",
+        "topics": [
+          "0x2fc4875070bf2f61f7192e9e3710c8c8e3738c1a7ec632e3cbc591fc1242051a",
+          "0x000000000000000000000000230ec639ae09b4cdea38b5665910e3b10f1b8eb8"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000bb32a13760eefe4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000034b001e2a49232760000000000000000000000000000000000000000001b67476e60cb8622c3a5b4"
+      },
+      {
+        "index": 27,
+        "address": "0x230ec639ae09b4cdea38b5665910e3b10f1b8eb8",
+        "topics": [
+          "0xd14a5bd00daa2f3d53854ba105be35afa78eb389d08398e4bdc0fb5620d02fce"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000049b3b606a24834f270ba0000000000000000000000000000000000000000000000000bb32a13760eefe4"
+      },
+      {
+        "index": 28,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+          "to": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+          "value": "3558190888"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 29,
+        "address": "0xb20000000000000000000078ee7ce2fe4908108c",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+          "to": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+          "value": "2298763404"
+        },
+        "asset": "NVDAc"
+      },
+      {
+        "index": 30,
+        "address": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418",
+          "recipient": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+          "amount0": "-3558190888",
+          "amount1": "2298763404",
+          "sqrtPriceX96": "63529361515012727630194428842",
+          "liquidity": "10316706357272",
+          "tick": -4417
+        }
+      }
+    ],
+    "pool": {
+      "address": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb20000000000000000000078ee7ce2fE4908108C",
+      "tickSpacing": 10
+    }
+  },
+  {
+    "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+    "hash": "0x8856e43ce10522688eadbf57ecb76a3e179f169c11cd31af70e19bde292d1e23",
+    "block": 59084307,
+    "to": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+    "from": "0xd0e2f1c6b4d604da32ae5831e616d6553efdcc7f",
+    "value": "0",
+    "status": "success",
+    "blockHash": "0x00f78d4e1affd5bb73acefb34afcf89940ce54f1a88e97c98bae02e6a8353a8d",
+    "input": "0xa026383e000000000000000000000000b20000000000000000000078ee7ce2fe4908108c000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000d0e2f1c6b4d604da32ae5831e616d6553efdcc7f000000000000000000000000000000000000000000000000000000006afda3050000000000000000000000000000000000000000000000000000000012b4af0a000000000000000000000000000000000000000000000000000000001dcb90210000000000000000000000000000000000000000000000000000000000000000",
+    "events": [
+      {
+        "index": 481,
+        "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+          "to": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+          "value": "499887015"
+        },
+        "asset": "USDC"
+      },
+      {
+        "index": 482,
+        "address": "0xb20000000000000000000078ee7ce2fe4908108c",
+        "eventName": "Transfer",
+        "args": {
+          "from": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+          "to": "0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC",
+          "value": "313831178"
+        },
+        "asset": "NVDAc"
+      },
+      {
+        "index": 483,
+        "address": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+        "eventName": "Swap",
+        "args": {
+          "sender": "0x9Ee35Bf1bd69a03c6F0393582030fCe8Bb93D418",
+          "recipient": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+          "amount0": "-499887015",
+          "amount1": "313831178",
+          "sqrtPriceX96": "62729433296413238977096264827",
+          "liquidity": "39950237113754",
+          "tick": -4671
+        }
+      }
+    ],
+    "pool": {
+      "address": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+      "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xb20000000000000000000078ee7ce2fE4908108C",
+      "tickSpacing": 10
+    }
+  }
+]

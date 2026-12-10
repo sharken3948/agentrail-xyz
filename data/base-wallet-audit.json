@@ -1,0 +1,440 @@
+[
+  {
+    "wallet": "0xE4A42541E0f1623539652D33c612E9aee950c827",
+    "hash": "0xb82e5a1a01e9e83859c359b5cc3511e84233ce6f90401a0fc6b43e50ad025b65",
+    "block": 59114058,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "METAc",
+        "confirmed": true,
+        "amount": "83319850",
+        "index": 191,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xE4A42541E0f1623539652D33c612E9aee950c827",
+    "hash": "0x939fe5769b19f4a9dcfb2d6f6cfe566a985c3d93da272c81c66804a8f43a44b0",
+    "block": 59089959,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "388766827",
+        "index": 27,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xB88bb63113b50Ff258138d8349e8521e2bF43654",
+    "hash": "0xc453e9b2a029f1454fc1a49f251aa4d10a219c9e6c042e1c4cd537bb448f9b33",
+    "block": 59113975,
+    "query": "ok",
+    "count": 2,
+    "transfer": [
+      {
+        "asset": "TSLAc",
+        "confirmed": true,
+        "amount": "569660",
+        "index": 97,
+        "classification": "unclassified",
+        "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+      },
+      {
+        "asset": "TSLAc",
+        "confirmed": true,
+        "amount": "569660",
+        "index": 93,
+        "classification": "unclassified",
+        "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+      }
+    ]
+  },
+  {
+    "wallet": "0xB88bb63113b50Ff258138d8349e8521e2bF43654",
+    "hash": "0x33a7488ef63513d1f3d95942a7f7c9af8b7add34e6392568f231ca2846f83873",
+    "block": 59089747,
+    "query": "ok",
+    "count": 2,
+    "transfer": [
+      {
+        "asset": "GOOGLc",
+        "confirmed": true,
+        "amount": "7210873",
+        "index": 29,
+        "classification": "unclassified",
+        "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+      },
+      {
+        "asset": "GOOGLc",
+        "confirmed": true,
+        "amount": "7210873",
+        "index": 23,
+        "classification": "unclassified",
+        "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+      }
+    ]
+  },
+  {
+    "wallet": "0x7bAED41c4d136dfB997C05254f570d4FFE6E12E2",
+    "hash": "0xbf1b637c6f68df45c3d772f3076dd7d471714027c9502a52c8bad70b4368f380",
+    "block": 59113352,
+    "query": "ok",
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "1200000",
+        "index": 303,
+        "classification": "unclassified",
+        "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+      }
+    ]
+  },
+  {
+    "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+    "hash": "0xb78ac735aeb5dfc2e1887a2c66e5c3500fe7ebc8be38f673d974987424a36d64",
+    "block": 59114018,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "SNDKc",
+        "confirmed": true,
+        "amount": "8097124",
+        "index": 119,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+    "hash": "0x5f85cd67127f023c96e2a51cc0abd748ae01dba22045e4ee9d9af994982cd564",
+    "block": 59089802,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "275687753",
+        "index": 127,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+    "hash": "0x342556644e04b63839167b007c908d50250dc58b626965019dcbe3137db410cd",
+    "block": 59111813,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "23342595",
+        "index": 285,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+    "hash": "0xc331d032c5cf725cd9a07b27ecd3d18028c03e095214d56f8472432cf0e32210",
+    "block": 59089634,
+    "query": "ok",
+    "count": 3,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "572545504",
+        "index": 388,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      },
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "986248039",
+        "index": 386,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      },
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "1547549688",
+        "index": 379,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+    "hash": "0xcd24db56930566afb0e1e48b1fe31cebd9f4c230d0ca670ca9b023a2bc6aa748",
+    "block": 59113768,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "1091750000",
+        "index": 21,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+    "hash": "0x9c2e39de80f3a209b9cbbee30007acf27cd9270a36f233a5cea034bd9e32f879",
+    "block": 59089038,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "1193880000",
+        "index": 1,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+    "hash": "0xa92ee030d912c30b05dcf0ba9722477d0179c9a30e2ba0e0ef23e67f2e1bed45",
+    "block": 59112754,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "SPCXc",
+        "confirmed": true,
+        "amount": "288000000",
+        "index": 53,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+    "hash": "0x65ef28aecb8851c93c7c498e0b81e958d5cbfb2110952feb784b10eea2d6a218",
+    "block": 59085794,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "NVDAc",
+        "confirmed": true,
+        "amount": "249000000",
+        "index": 4,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+    "hash": "0x8828482b6565811d5bff9566884ba5b9dbe65f7b3575e972b98f9dc57abc264f",
+    "block": 59113594,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "NVDAc",
+        "confirmed": true,
+        "amount": "2298763404",
+        "index": 29,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+    "hash": "0x8856e43ce10522688eadbf57ecb76a3e179f169c11cd31af70e19bde292d1e23",
+    "block": 59084307,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "NVDAc",
+        "confirmed": true,
+        "amount": "313831178",
+        "index": 482,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0xdC5854074d1e1166f44C6037075d7aB88DE00100",
+    "hash": "0xb148152e9472b86e27c2c7fd49d076c18b198b92f416945633be142168c22130",
+    "block": 59113347,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSTRc",
+        "confirmed": true,
+        "amount": "8600000",
+        "index": 13,
+        "classification": "unclassified",
+        "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+      }
+    ]
+  },
+  {
+    "wallet": "0xdC5854074d1e1166f44C6037075d7aB88DE00100",
+    "hash": "0xf3acb14c323b8d84ade36fea206a7523c9451acfa105dbc4abe896076c710474",
+    "block": 59085120,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "SNDKc",
+        "confirmed": true,
+        "amount": "6117896",
+        "index": 138,
+        "classification": "unclassified",
+        "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+      }
+    ]
+  },
+  {
+    "wallet": "0x89179FA351cFA0286C4d7EDE122E0A91F5D94a67",
+    "hash": "0x6ee42c93834b4e2fd6ea2035eb116336a6d08b9771aac0bccb569fefc5f57517",
+    "block": 59109722,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "SPCXc",
+        "confirmed": true,
+        "amount": "1404630100",
+        "index": 93,
+        "classification": "unclassified",
+        "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+      }
+    ]
+  },
+  {
+    "wallet": "0x89179FA351cFA0286C4d7EDE122E0A91F5D94a67",
+    "hash": "0x21708cb8d1d797060456d79492f8ace84b44a8804266cb3138c89b4a2eb487fb",
+    "block": 59088626,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "SPCXc",
+        "confirmed": true,
+        "amount": "60822617",
+        "index": 118,
+        "classification": "unclassified",
+        "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+      }
+    ]
+  },
+  {
+    "wallet": "0x456D618BC5685A7272bb3c11c26DB8286c84CDC8",
+    "hash": "0xe149e1300714e8bf6d14a7a748e5580ef3b8d29deefab7b5cb13b0efe0c25926",
+    "block": 59111632,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "SPCXc",
+        "confirmed": true,
+        "amount": "282574721",
+        "index": 264,
+        "classification": "unclassified",
+        "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+      }
+    ]
+  },
+  {
+    "wallet": "0x456D618BC5685A7272bb3c11c26DB8286c84CDC8",
+    "hash": "0x2771172e9269065d43984d1da696153c545cb43b8e102ae8977361cebfc4c354",
+    "block": 59085900,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "AMZNc",
+        "confirmed": true,
+        "amount": "64628",
+        "index": 9,
+        "classification": "unclassified",
+        "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+      }
+    ]
+  },
+  {
+    "wallet": "0xCd8372c0E25367CbEBbF235B4895b774153a8d4f",
+    "hash": "0xf2739657443df9d5c4e7114040ae63519e4abddc3fd35e2e5c821bb16577465c",
+    "block": 59112322,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "MSFTc",
+        "confirmed": true,
+        "amount": "71733281",
+        "index": 27,
+        "classification": "unclassified",
+        "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+      }
+    ]
+  },
+  {
+    "wallet": "0xCd8372c0E25367CbEBbF235B4895b774153a8d4f",
+    "hash": "0x8f9c69616ca4bb6bf2e9da3a837955f8e0e8cbfa557aa6f9b20784afa72cc850",
+    "block": 59085297,
+    "query": "ok",
+    "count": 1,
+    "transfer": [
+      {
+        "asset": "NVDAc",
+        "confirmed": true,
+        "amount": "598145497",
+        "index": 4,
+        "classification": "unclassified",
+        "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+      }
+    ]
+  },
+  {
+    "wallet": "0xf8191D98ae98d2f7aBDFB63A9b0b812b93C873AA",
+    "hash": "0x89d3939cf770aa051a50d8fcea08dacb7d68f8f07e86aa0e9ca414776d900366",
+    "block": 59113442,
+    "query": "ok",
+    "transfer": [
+      {
+        "asset": "SNDKc",
+        "confirmed": true,
+        "amount": "11700000000",
+        "index": 1,
+        "classification": "transfer",
+        "reason": "The top-level ERC-20 transfer call matches the sole transfer log in the successful receipt."
+      }
+    ]
+  }
+]

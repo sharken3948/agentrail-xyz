@@ -1,0 +1,1492 @@
+{
+  "transactions": [
+    {
+      "hash": "0xb82e5a1a01e9e83859c359b5cc3511e84233ce6f90401a0fc6b43e50ad025b65",
+      "wallet": "0xE4A42541E0f1623539652D33c612E9aee950c827",
+      "block": 59114058,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Relayer to delegated wallet",
+      "target": "0xe4a42541e0f1623539652d33c612e9aee950c827",
+      "selector": "0x42377c20",
+      "swaps": [
+        {
+          "index": 192,
+          "pool": "0xd072410fa13d242e1d53721bcf7af02e3455dc96",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-512962323",
+          "amount1": "83319850"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 190,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "512962323"
+        },
+        {
+          "index": 191,
+          "token": "0xb2000000000000000000008bc8786b856e61707c",
+          "symbol": "METAc",
+          "direction": "out",
+          "raw": "83319850"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x939fe5769b19f4a9dcfb2d6f6cfe566a985c3d93da272c81c66804a8f43a44b0",
+      "wallet": "0xE4A42541E0f1623539652D33c612E9aee950c827",
+      "block": 59089959,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Relayer to delegated wallet",
+      "target": "0xe4a42541e0f1623539652d33c612e9aee950c827",
+      "selector": "0x42377c20",
+      "swaps": [
+        {
+          "index": 29,
+          "pool": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "373925599",
+          "amount1": "-388766827"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 27,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "388766827"
+        },
+        {
+          "index": 28,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "373925599"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xc453e9b2a029f1454fc1a49f251aa4d10a219c9e6c042e1c4cd537bb448f9b33",
+      "wallet": "0xB88bb63113b50Ff258138d8349e8521e2bF43654",
+      "block": 59113975,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Multiple pool swaps",
+      "target": "0xb88bb63113b50ff258138d8349e8521e2bf43654",
+      "selector": "0x00000000",
+      "swaps": [
+        {
+          "index": 95,
+          "pool": "0x937531455521aaa0709b0ae57ea5ac88f2eb8218",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-569660",
+          "amount1": "1048859362226434"
+        },
+        {
+          "index": 98,
+          "pool": "0x469337fdcc5e8f38e2e4b670b04f57865d13a7bb",
+          "venue": "Aerodrome Slipstream Gauge V3",
+          "factory": "0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef",
+          "amount0": "-2173626",
+          "amount1": "569660"
+        },
+        {
+          "index": 106,
+          "pool": "0x9e13996a9f5a9870c105d7e3c311848273740e98",
+          "venue": "Uniswap v3",
+          "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "amount0": "1231960711783896",
+          "amount1": "-1048859362226434"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 91,
+          "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+          "symbol": null,
+          "direction": "in",
+          "raw": "1048859362226434"
+        },
+        {
+          "index": 93,
+          "token": "0xb2000000000000000000001e800a7f5189430cd0",
+          "symbol": "TSLAc",
+          "direction": "in",
+          "raw": "569660"
+        },
+        {
+          "index": 94,
+          "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+          "symbol": null,
+          "direction": "out",
+          "raw": "1048859362226434"
+        },
+        {
+          "index": 96,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "2173626"
+        },
+        {
+          "index": 97,
+          "token": "0xb2000000000000000000001e800a7f5189430cd0",
+          "symbol": "TSLAc",
+          "direction": "out",
+          "raw": "569660"
+        },
+        {
+          "index": 99,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "2173626"
+        },
+        {
+          "index": 103,
+          "token": "0x4200000000000000000000000000000000000006",
+          "symbol": null,
+          "direction": "in",
+          "raw": "1237796345090281"
+        },
+        {
+          "index": 104,
+          "token": "0x4200000000000000000000000000000000000006",
+          "symbol": null,
+          "direction": "out",
+          "raw": "1231960711783896"
+        },
+        {
+          "index": 105,
+          "token": "0x4200000000000000000000000000000000000006",
+          "symbol": null,
+          "direction": "out",
+          "raw": "5835633306385"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x33a7488ef63513d1f3d95942a7f7c9af8b7add34e6392568f231ca2846f83873",
+      "wallet": "0xB88bb63113b50Ff258138d8349e8521e2bF43654",
+      "block": 59089747,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Multiple pool swaps",
+      "target": "0xb88bb63113b50ff258138d8349e8521e2bf43654",
+      "selector": "0x00000000",
+      "swaps": [
+        {
+          "index": 30,
+          "pool": "0x5e7fe8adaefab50b51d806767f33b1d15ccf4201",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "7210873",
+          "amount1": "-20366519107711142901"
+        },
+        {
+          "index": 34,
+          "pool": "0xb96471cd5fe3d6df2efc0115a45fc3a24c60d970",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-15448155937056504796",
+          "amount1": "20366519107711142901"
+        },
+        {
+          "index": 38,
+          "pool": "0xe530b3f533193d00ba65d16f19fe227779fab2fc",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "15448155937056504796",
+          "amount1": "-20334669"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 23,
+          "token": "0xb2000000000000000000002d0ba3164cc74f58b7",
+          "symbol": "GOOGLc",
+          "direction": "in",
+          "raw": "7210873"
+        },
+        {
+          "index": 28,
+          "token": "0xe5020a6d073a794b6e7f05678707de47986fb0b6",
+          "symbol": null,
+          "direction": "in",
+          "raw": "20366519107711142901"
+        },
+        {
+          "index": 29,
+          "token": "0xb2000000000000000000002d0ba3164cc74f58b7",
+          "symbol": "GOOGLc",
+          "direction": "out",
+          "raw": "7210873"
+        },
+        {
+          "index": 32,
+          "token": "0x27f6c8289550fce67f6b50bed1f519966afe5287",
+          "symbol": null,
+          "direction": "in",
+          "raw": "15448155937056504796"
+        },
+        {
+          "index": 33,
+          "token": "0xe5020a6d073a794b6e7f05678707de47986fb0b6",
+          "symbol": null,
+          "direction": "out",
+          "raw": "20366519107711142901"
+        },
+        {
+          "index": 36,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "20334669"
+        },
+        {
+          "index": 37,
+          "token": "0x27f6c8289550fce67f6b50bed1f519966afe5287",
+          "symbol": null,
+          "direction": "out",
+          "raw": "15448155937056504796"
+        },
+        {
+          "index": 39,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "20321646"
+        },
+        {
+          "index": 40,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "13023"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xbf1b637c6f68df45c3d772f3076dd7d471714027c9502a52c8bad70b4368f380",
+      "wallet": "0x7bAED41c4d136dfB997C05254f570d4FFE6E12E2",
+      "block": 59113352,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "ERC-4337 stock movement without a swap",
+      "target": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+      "selector": "0x765e827f",
+      "swaps": [],
+      "walletFlows": [
+        {
+          "index": 303,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "out",
+          "raw": "1200000"
+        }
+      ],
+      "operation": {
+        "index": 304,
+        "hash": "0xc89934d40601b0f14308876d1f647ba119ec15ec9c3244a2ba79a75db5b26f48",
+        "sender": "0x7bAED41c4d136dfB997C05254f570d4FFE6E12E2",
+        "success": true
+      }
+    },
+    {
+      "hash": "0xb78ac735aeb5dfc2e1887a2c66e5c3500fe7ebc8be38f673d974987424a36d64",
+      "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+      "block": 59114018,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "sell"
+      ],
+      "pattern": "Single direct-settlement swap via an intermediary",
+      "target": "0x136fa0014ae457d43f38c0b89a041249489bb74f",
+      "selector": "0xfe1efd61",
+      "swaps": [
+        {
+          "index": 120,
+          "pool": "0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-61771180",
+          "amount1": "8097124"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 118,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "61771180"
+        },
+        {
+          "index": 119,
+          "token": "0xb200000000000000000000397293cb8cda9a10c5",
+          "symbol": "SNDKc",
+          "direction": "out",
+          "raw": "8097124"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x5f85cd67127f023c96e2a51cc0abd748ae01dba22045e4ee9d9af994982cd564",
+      "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+      "block": 59089802,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "buy"
+      ],
+      "pattern": "Single direct-settlement swap via an intermediary",
+      "target": "0x136fa0014ae457d43f38c0b89a041249489bb74f",
+      "selector": "0xfe1efd61",
+      "swaps": [
+        {
+          "index": 129,
+          "pool": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "264975767",
+          "amount1": "-275687753"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 127,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "275687753"
+        },
+        {
+          "index": 128,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "264975767"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x342556644e04b63839167b007c908d50250dc58b626965019dcbe3137db410cd",
+      "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+      "block": 59111813,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "buy"
+      ],
+      "pattern": "Dromos exactInputSingle",
+      "target": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+      "selector": "0xa026383e",
+      "swaps": [
+        {
+          "index": 287,
+          "pool": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "21573954",
+          "amount1": "-23342595"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 285,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "23342595"
+        },
+        {
+          "index": 286,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "21573954"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xc331d032c5cf725cd9a07b27ecd3d18028c03e095214d56f8472432cf0e32210",
+      "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+      "block": 59089634,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Alternate settlement and additional wallet flows",
+      "target": "0xf535de8094b96da845c0f10d34758f09466b75be",
+      "selector": "0x6d79630b",
+      "swaps": [
+        {
+          "index": 387,
+          "pool": "0x988b949de9d3a3d2172f22c19694c7a5148c9e87",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "986248039",
+          "amount1": "-1480696"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 364,
+          "token": "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee",
+          "symbol": null,
+          "direction": "in",
+          "raw": "1163506941178089386"
+        },
+        {
+          "index": 379,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "1547549688"
+        },
+        {
+          "index": 385,
+          "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "symbol": null,
+          "direction": "in",
+          "raw": "1480696"
+        },
+        {
+          "index": 386,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "out",
+          "raw": "986248039"
+        },
+        {
+          "index": 388,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "out",
+          "raw": "572545504"
+        },
+        {
+          "index": 389,
+          "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+          "symbol": null,
+          "direction": "out",
+          "raw": "1481181"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xcd24db56930566afb0e1e48b1fe31cebd9f4c230d0ca670ca9b023a2bc6aa748",
+      "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+      "block": 59113768,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "buy"
+      ],
+      "pattern": "Single direct-settlement swap via an intermediary",
+      "target": "0x1ab46b0b1bc5b20f81eb5695835d60a02b8ced39",
+      "selector": "0x98269401",
+      "swaps": [
+        {
+          "index": 23,
+          "pool": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "1007316523",
+          "amount1": "-1091750000"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 21,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "1091750000"
+        },
+        {
+          "index": 22,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "1007316523"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x9c2e39de80f3a209b9cbbee30007acf27cd9270a36f233a5cea034bd9e32f879",
+      "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+      "block": 59089038,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "buy"
+      ],
+      "pattern": "Single direct-settlement swap via an intermediary",
+      "target": "0x1ab46b0b1bc5b20f81eb5695835d60a02b8ced39",
+      "selector": "0x98269401",
+      "swaps": [
+        {
+          "index": 3,
+          "pool": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "1143735334",
+          "amount1": "-1193880000"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 1,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "1193880000"
+        },
+        {
+          "index": 2,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "1143735334"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xa92ee030d912c30b05dcf0ba9722477d0179c9a30e2ba0e0ef23e67f2e1bed45",
+      "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+      "block": 59112754,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "sell"
+      ],
+      "pattern": "Dromos exactInputSingle",
+      "target": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+      "selector": "0xa026383e",
+      "swaps": [
+        {
+          "index": 54,
+          "pool": "0x880db7dda4407d99508574e680d067d1164b3cfe",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-407777698",
+          "amount1": "288000000"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 52,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "407777698"
+        },
+        {
+          "index": 53,
+          "token": "0xb2000000000000000000007b9fcbd005511acbd5",
+          "symbol": "SPCXc",
+          "direction": "out",
+          "raw": "288000000"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x65ef28aecb8851c93c7c498e0b81e958d5cbfb2110952feb784b10eea2d6a218",
+      "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+      "block": 59085794,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "sell"
+      ],
+      "pattern": "Dromos exactInputSingle",
+      "target": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+      "selector": "0xa026383e",
+      "swaps": [
+        {
+          "index": 5,
+          "pool": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-397154790",
+          "amount1": "249000000"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 3,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "397154790"
+        },
+        {
+          "index": 4,
+          "token": "0xb20000000000000000000078ee7ce2fe4908108c",
+          "symbol": "NVDAc",
+          "direction": "out",
+          "raw": "249000000"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x8828482b6565811d5bff9566884ba5b9dbe65f7b3575e972b98f9dc57abc264f",
+      "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+      "block": 59113594,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "sell"
+      ],
+      "pattern": "Dromos exactInputSingle",
+      "target": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+      "selector": "0xa026383e",
+      "swaps": [
+        {
+          "index": 30,
+          "pool": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-3558190888",
+          "amount1": "2298763404"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 28,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "3558190888"
+        },
+        {
+          "index": 29,
+          "token": "0xb20000000000000000000078ee7ce2fe4908108c",
+          "symbol": "NVDAc",
+          "direction": "out",
+          "raw": "2298763404"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x8856e43ce10522688eadbf57ecb76a3e179f169c11cd31af70e19bde292d1e23",
+      "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+      "block": 59084307,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "sell"
+      ],
+      "pattern": "Dromos exactInputSingle",
+      "target": "0x9ee35bf1bd69a03c6f0393582030fce8bb93d418",
+      "selector": "0xa026383e",
+      "swaps": [
+        {
+          "index": 483,
+          "pool": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-499887015",
+          "amount1": "313831178"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 481,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "499887015"
+        },
+        {
+          "index": 482,
+          "token": "0xb20000000000000000000078ee7ce2fe4908108c",
+          "symbol": "NVDAc",
+          "direction": "out",
+          "raw": "313831178"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xb148152e9472b86e27c2c7fd49d076c18b198b92f416945633be142168c22130",
+      "wallet": "0xdC5854074d1e1166f44C6037075d7aB88DE00100",
+      "block": 59113347,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "ERC-4337 stock movement without a swap",
+      "target": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+      "selector": "0x765e827f",
+      "swaps": [],
+      "walletFlows": [
+        {
+          "index": 13,
+          "token": "0xb2000000000000000000004884b426556b92883d",
+          "symbol": "MSTRc",
+          "direction": "in",
+          "raw": "8600000"
+        }
+      ],
+      "operation": {
+        "index": 14,
+        "hash": "0x88ab21488c53ee795e705f22b2ed31c9253bf96ebad1ac92d452e72654a7229a",
+        "sender": "0x7bAED41c4d136dfB997C05254f570d4FFE6E12E2",
+        "success": true
+      }
+    },
+    {
+      "hash": "0xf3acb14c323b8d84ade36fea206a7523c9451acfa105dbc4abe896076c710474",
+      "wallet": "0xdC5854074d1e1166f44C6037075d7aB88DE00100",
+      "block": 59085120,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Aggregator with a distinct payer",
+      "target": "0x6131b5fae19ea4f9d964eac0408e4408b66337b5",
+      "selector": "0xe21fd0e9",
+      "swaps": [
+        {
+          "index": 136,
+          "pool": "0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "49875000",
+          "amount1": "-6117896"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 138,
+          "token": "0xb200000000000000000000397293cb8cda9a10c5",
+          "symbol": "SNDKc",
+          "direction": "in",
+          "raw": "6117896"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x6ee42c93834b4e2fd6ea2035eb116336a6d08b9771aac0bccb569fefc5f57517",
+      "wallet": "0x89179FA351cFA0286C4d7EDE122E0A91F5D94a67",
+      "block": 59109722,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Dromos liquidity position manager",
+      "target": "0x4857db576ee0e45f10525ec59527bfd10beec60b",
+      "selector": "0xac9650d8",
+      "swaps": [],
+      "walletFlows": [
+        {
+          "index": 93,
+          "token": "0xb2000000000000000000007b9fcbd005511acbd5",
+          "symbol": "SPCXc",
+          "direction": "in",
+          "raw": "1404630100"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x21708cb8d1d797060456d79492f8ace84b44a8804266cb3138c89b4a2eb487fb",
+      "wallet": "0x89179FA351cFA0286C4d7EDE122E0A91F5D94a67",
+      "block": 59088626,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Dromos liquidity position manager",
+      "target": "0x4857db576ee0e45f10525ec59527bfd10beec60b",
+      "selector": "0xb5007d1f",
+      "swaps": [],
+      "walletFlows": [
+        {
+          "index": 117,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "1913514098"
+        },
+        {
+          "index": 118,
+          "token": "0xb2000000000000000000007b9fcbd005511acbd5",
+          "symbol": "SPCXc",
+          "direction": "out",
+          "raw": "60822617"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xe149e1300714e8bf6d14a7a748e5580ef3b8d29deefab7b5cb13b0efe0c25926",
+      "wallet": "0x456D618BC5685A7272bb3c11c26DB8286c84CDC8",
+      "block": 59111632,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Multiple pool swaps",
+      "target": "0xf80f9739fa0f5146c0a6620816ca142b0e9c961e",
+      "selector": "0xb8f12213",
+      "swaps": [
+        {
+          "index": 267,
+          "pool": "0x880db7dda4407d99508574e680d067d1164b3cfe",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "-2566901668",
+          "amount1": "1799926663"
+        },
+        {
+          "index": 274,
+          "pool": "0xb26e90167a83a4c2eadfac22876e109aaea5f887",
+          "venue": "Uniswap v3",
+          "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "amount0": "3406393483536152552",
+          "amount1": "-3404104917684337000"
+        },
+        {
+          "index": 278,
+          "pool": "0x2426dc0a657bd481ab48f86c1616431905901238",
+          "venue": "Uniswap v3",
+          "factory": "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+          "amount0": "-1477587",
+          "amount1": "3404104917684337000"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 264,
+          "token": "0xb2000000000000000000007b9fcbd005511acbd5",
+          "symbol": "SPCXc",
+          "direction": "out",
+          "raw": "282574721"
+        },
+        {
+          "index": 289,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "2568379255"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x2771172e9269065d43984d1da696153c545cb43b8e102ae8977361cebfc4c354",
+      "wallet": "0x456D618BC5685A7272bb3c11c26DB8286c84CDC8",
+      "block": 59085900,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Multiple pool swaps",
+      "target": "0xf80f9739fa0f5146c0a6620816ca142b0e9c961e",
+      "selector": "0xb8f12213",
+      "swaps": [
+        {
+          "index": 41,
+          "pool": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+          "venue": "Dromos Slipstream",
+          "factory": "0x9CB220581b91b0C83223012FE69688b92aD07a76",
+          "amount0": "45618951539332096",
+          "amount1": "-19845"
+        },
+        {
+          "index": 49,
+          "pool": "0x498581ff718922c3f8e6a244956af099b2652b2b",
+          "venue": "Uniswap v4",
+          "factory": null,
+          "amount0": "-9280509",
+          "amount1": "3582681"
+        }
+      ],
+      "walletFlows": [
+        {
+          "index": 8,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "42518"
+        },
+        {
+          "index": 9,
+          "token": "0xb200000000000000000000d9192b6b456483c2e8",
+          "symbol": "AMZNc",
+          "direction": "out",
+          "raw": "64628"
+        },
+        {
+          "index": 75,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "in",
+          "raw": "73346"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0xf2739657443df9d5c4e7114040ae63519e4abddc3fd35e2e5c821bb16577465c",
+      "wallet": "0xCd8372c0E25367CbEBbF235B4895b774153a8d4f",
+      "block": 59112322,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Dromos liquidity position manager",
+      "target": "0x4857db576ee0e45f10525ec59527bfd10beec60b",
+      "selector": "0xb5007d1f",
+      "swaps": [],
+      "walletFlows": [
+        {
+          "index": 26,
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "direction": "out",
+          "raw": "546799523"
+        },
+        {
+          "index": 27,
+          "token": "0xb200000000000000000000ab99cfa739e253872b",
+          "symbol": "MSFTc",
+          "direction": "out",
+          "raw": "71733281"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x8f9c69616ca4bb6bf2e9da3a837955f8e0e8cbfa557aa6f9b20784afa72cc850",
+      "wallet": "0xCd8372c0E25367CbEBbF235B4895b774153a8d4f",
+      "block": 59085297,
+      "before": [
+        "unclassified"
+      ],
+      "after": [
+        "unclassified"
+      ],
+      "pattern": "Dromos liquidity position manager",
+      "target": "0x4857db576ee0e45f10525ec59527bfd10beec60b",
+      "selector": "0xb5007d1f",
+      "swaps": [],
+      "walletFlows": [
+        {
+          "index": 4,
+          "token": "0xb20000000000000000000078ee7ce2fe4908108c",
+          "symbol": "NVDAc",
+          "direction": "out",
+          "raw": "598145497"
+        }
+      ],
+      "operation": null
+    },
+    {
+      "hash": "0x89d3939cf770aa051a50d8fcea08dacb7d68f8f07e86aa0e9ca414776d900366",
+      "wallet": "0xf8191D98ae98d2f7aBDFB63A9b0b812b93C873AA",
+      "block": 59113442,
+      "before": [
+        "transfer"
+      ],
+      "after": [
+        "transfer"
+      ],
+      "pattern": "Standalone ERC-20 transfer",
+      "target": null,
+      "selector": null,
+      "swaps": [],
+      "walletFlows": [],
+      "operation": null
+    }
+  ],
+  "replay": [
+    {
+      "wallet": "0xE4A42541E0f1623539652D33c612E9aee950c827",
+      "hash": "0xb82e5a1a01e9e83859c359b5cc3511e84233ce6f90401a0fc6b43e50ad025b65",
+      "block": 59114058,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "METAc",
+          "confirmed": true,
+          "amount": "83319850",
+          "index": 191,
+          "classification": "unclassified",
+          "reason": "Wallet authorization could not be established from the top-level sender or a single successful ERC-4337 operation."
+        }
+      ]
+    },
+    {
+      "wallet": "0xE4A42541E0f1623539652D33c612E9aee950c827",
+      "hash": "0x939fe5769b19f4a9dcfb2d6f6cfe566a985c3d93da272c81c66804a8f43a44b0",
+      "block": 59089959,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "388766827",
+          "index": 27,
+          "classification": "unclassified",
+          "reason": "Wallet authorization could not be established from the top-level sender or a single successful ERC-4337 operation."
+        }
+      ]
+    },
+    {
+      "wallet": "0xB88bb63113b50Ff258138d8349e8521e2bF43654",
+      "hash": "0xc453e9b2a029f1454fc1a49f251aa4d10a219c9e6c042e1c4cd537bb448f9b33",
+      "block": 59113975,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "TSLAc",
+          "confirmed": true,
+          "amount": "569660",
+          "index": 97,
+          "classification": "unclassified",
+          "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+        },
+        {
+          "asset": "TSLAc",
+          "confirmed": true,
+          "amount": "569660",
+          "index": 93,
+          "classification": "unclassified",
+          "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+        }
+      ]
+    },
+    {
+      "wallet": "0xB88bb63113b50Ff258138d8349e8521e2bF43654",
+      "hash": "0x33a7488ef63513d1f3d95942a7f7c9af8b7add34e6392568f231ca2846f83873",
+      "block": 59089747,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "GOOGLc",
+          "confirmed": true,
+          "amount": "7210873",
+          "index": 29,
+          "classification": "unclassified",
+          "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+        },
+        {
+          "asset": "GOOGLc",
+          "confirmed": true,
+          "amount": "7210873",
+          "index": 23,
+          "classification": "unclassified",
+          "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+        }
+      ]
+    },
+    {
+      "wallet": "0x7bAED41c4d136dfB997C05254f570d4FFE6E12E2",
+      "hash": "0xbf1b637c6f68df45c3d772f3076dd7d471714027c9502a52c8bad70b4368f380",
+      "block": 59113352,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "1200000",
+          "index": 303,
+          "classification": "unclassified",
+          "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+        }
+      ]
+    },
+    {
+      "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+      "hash": "0xb78ac735aeb5dfc2e1887a2c66e5c3500fe7ebc8be38f673d974987424a36d64",
+      "block": 59114018,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SNDKc",
+          "confirmed": true,
+          "amount": "8097124",
+          "index": 119,
+          "classification": "sell",
+          "reason": "A single authenticated pool swap matches the two opposing wallet settlement logs exactly, with transaction sender or scoped UserOperation attribution."
+        }
+      ]
+    },
+    {
+      "wallet": "0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31",
+      "hash": "0x5f85cd67127f023c96e2a51cc0abd748ae01dba22045e4ee9d9af994982cd564",
+      "block": 59089802,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "275687753",
+          "index": 127,
+          "classification": "buy",
+          "reason": "A single authenticated pool swap matches the two opposing wallet settlement logs exactly, with transaction sender or scoped UserOperation attribution."
+        }
+      ]
+    },
+    {
+      "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+      "hash": "0x342556644e04b63839167b007c908d50250dc58b626965019dcbe3137db410cd",
+      "block": 59111813,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "23342595",
+          "index": 285,
+          "classification": "buy",
+          "reason": "The successful receipt matches an official single-hop router call, the historical factory pool, and both wallet settlement legs."
+        }
+      ]
+    },
+    {
+      "wallet": "0xF535DE8094b96da845C0f10D34758f09466b75Be",
+      "hash": "0xc331d032c5cf725cd9a07b27ecd3d18028c03e095214d56f8472432cf0e32210",
+      "block": 59089634,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "572545504",
+          "index": 388,
+          "classification": "unclassified",
+          "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+        },
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "986248039",
+          "index": 386,
+          "classification": "unclassified",
+          "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+        },
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "1547549688",
+          "index": 379,
+          "classification": "unclassified",
+          "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+        }
+      ]
+    },
+    {
+      "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+      "hash": "0xcd24db56930566afb0e1e48b1fe31cebd9f4c230d0ca670ca9b023a2bc6aa748",
+      "block": 59113768,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "1091750000",
+          "index": 21,
+          "classification": "buy",
+          "reason": "A single authenticated pool swap matches the two opposing wallet settlement logs exactly, with transaction sender or scoped UserOperation attribution."
+        }
+      ]
+    },
+    {
+      "wallet": "0x7bAa0a1c05EeAfa8fF2E5A0dd693CB9eF81e3596",
+      "hash": "0x9c2e39de80f3a209b9cbbee30007acf27cd9270a36f233a5cea034bd9e32f879",
+      "block": 59089038,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "1193880000",
+          "index": 1,
+          "classification": "buy",
+          "reason": "A single authenticated pool swap matches the two opposing wallet settlement logs exactly, with transaction sender or scoped UserOperation attribution."
+        }
+      ]
+    },
+    {
+      "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+      "hash": "0xa92ee030d912c30b05dcf0ba9722477d0179c9a30e2ba0e0ef23e67f2e1bed45",
+      "block": 59112754,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SPCXc",
+          "confirmed": true,
+          "amount": "288000000",
+          "index": 53,
+          "classification": "sell",
+          "reason": "The successful receipt matches an official single-hop router call, the historical factory pool, and both wallet settlement legs."
+        }
+      ]
+    },
+    {
+      "wallet": "0xB56CAF78764fe612Ae73a8D7836D611FE324e32e",
+      "hash": "0x65ef28aecb8851c93c7c498e0b81e958d5cbfb2110952feb784b10eea2d6a218",
+      "block": 59085794,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "NVDAc",
+          "confirmed": true,
+          "amount": "249000000",
+          "index": 4,
+          "classification": "sell",
+          "reason": "The successful receipt matches an official single-hop router call, the historical factory pool, and both wallet settlement legs."
+        }
+      ]
+    },
+    {
+      "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+      "hash": "0x8828482b6565811d5bff9566884ba5b9dbe65f7b3575e972b98f9dc57abc264f",
+      "block": 59113594,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "NVDAc",
+          "confirmed": true,
+          "amount": "2298763404",
+          "index": 29,
+          "classification": "sell",
+          "reason": "The successful receipt matches an official single-hop router call, the historical factory pool, and both wallet settlement legs."
+        }
+      ]
+    },
+    {
+      "wallet": "0xD0e2F1c6B4D604DA32AE5831E616d6553EFDCC7f",
+      "hash": "0x8856e43ce10522688eadbf57ecb76a3e179f169c11cd31af70e19bde292d1e23",
+      "block": 59084307,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "NVDAc",
+          "confirmed": true,
+          "amount": "313831178",
+          "index": 482,
+          "classification": "sell",
+          "reason": "The successful receipt matches an official single-hop router call, the historical factory pool, and both wallet settlement legs."
+        }
+      ]
+    },
+    {
+      "wallet": "0xdC5854074d1e1166f44C6037075d7aB88DE00100",
+      "hash": "0xb148152e9472b86e27c2c7fd49d076c18b198b92f416945633be142168c22130",
+      "block": 59113347,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSTRc",
+          "confirmed": true,
+          "amount": "8600000",
+          "index": 13,
+          "classification": "unclassified",
+          "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+        }
+      ]
+    },
+    {
+      "wallet": "0xdC5854074d1e1166f44C6037075d7aB88DE00100",
+      "hash": "0xf3acb14c323b8d84ade36fea206a7523c9451acfa105dbc4abe896076c710474",
+      "block": 59085120,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SNDKc",
+          "confirmed": true,
+          "amount": "6117896",
+          "index": 138,
+          "classification": "unclassified",
+          "reason": "The receipt contains a swap event, but the transaction does not target a supported Slipstream router."
+        }
+      ]
+    },
+    {
+      "wallet": "0x89179FA351cFA0286C4d7EDE122E0A91F5D94a67",
+      "hash": "0x6ee42c93834b4e2fd6ea2035eb116336a6d08b9771aac0bccb569fefc5f57517",
+      "block": 59109722,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SPCXc",
+          "confirmed": true,
+          "amount": "1404630100",
+          "index": 93,
+          "classification": "unclassified",
+          "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+        }
+      ]
+    },
+    {
+      "wallet": "0x89179FA351cFA0286C4d7EDE122E0A91F5D94a67",
+      "hash": "0x21708cb8d1d797060456d79492f8ace84b44a8804266cb3138c89b4a2eb487fb",
+      "block": 59088626,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SPCXc",
+          "confirmed": true,
+          "amount": "60822617",
+          "index": 118,
+          "classification": "unclassified",
+          "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+        }
+      ]
+    },
+    {
+      "wallet": "0x456D618BC5685A7272bb3c11c26DB8286c84CDC8",
+      "hash": "0xe149e1300714e8bf6d14a7a748e5580ef3b8d29deefab7b5cb13b0efe0c25926",
+      "block": 59111632,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SPCXc",
+          "confirmed": true,
+          "amount": "282574721",
+          "index": 264,
+          "classification": "unclassified",
+          "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+        }
+      ]
+    },
+    {
+      "wallet": "0x456D618BC5685A7272bb3c11c26DB8286c84CDC8",
+      "hash": "0x2771172e9269065d43984d1da696153c545cb43b8e102ae8977361cebfc4c354",
+      "block": 59085900,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "AMZNc",
+          "confirmed": true,
+          "amount": "64628",
+          "index": 9,
+          "classification": "unclassified",
+          "reason": "Multiple swap events indicate a route or split fill outside the supported proof."
+        }
+      ]
+    },
+    {
+      "wallet": "0xCd8372c0E25367CbEBbF235B4895b774153a8d4f",
+      "hash": "0xf2739657443df9d5c4e7114040ae63519e4abddc3fd35e2e5c821bb16577465c",
+      "block": 59112322,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "MSFTc",
+          "confirmed": true,
+          "amount": "71733281",
+          "index": 27,
+          "classification": "unclassified",
+          "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+        }
+      ]
+    },
+    {
+      "wallet": "0xCd8372c0E25367CbEBbF235B4895b774153a8d4f",
+      "hash": "0x8f9c69616ca4bb6bf2e9da3a837955f8e0e8cbfa557aa6f9b20784afa72cc850",
+      "block": 59085297,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "NVDAc",
+          "confirmed": true,
+          "amount": "598145497",
+          "index": 4,
+          "classification": "unclassified",
+          "reason": "The receipt does not prove a supported swap or a standalone ERC-20 transfer call."
+        }
+      ]
+    },
+    {
+      "wallet": "0xf8191D98ae98d2f7aBDFB63A9b0b812b93C873AA",
+      "hash": "0x89d3939cf770aa051a50d8fcea08dacb7d68f8f07e86aa0e9ca414776d900366",
+      "block": 59113442,
+      "query": "ok",
+      "transfer": [
+        {
+          "asset": "SNDKc",
+          "confirmed": true,
+          "amount": "11700000000",
+          "index": 1,
+          "classification": "transfer",
+          "reason": "The top-level ERC-20 transfer call matches the sole transfer log in the successful receipt."
+        }
+      ]
+    }
+  ]
+}
