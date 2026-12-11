@@ -48,8 +48,19 @@ export function copyAdmissionLimits(level = finalityLevel()) {
   const budgets = copyDailyBudgets(level);
   return {
     monitor: { requestsPerMinute: 6, requestsPerDay: budgets.monitor, concurrency: 1, leaseMs: 25_000 },
-    account: { requestsPerMinute: 18, requestsPerDay: budgets.account, concurrency: 3, leaseMs: 10_000 },
+    // Concurrency 6: one page load sends up to three account reads; the worker shares this counter.
+    account: { requestsPerMinute: 18, requestsPerDay: budgets.account, concurrency: 6, leaseMs: 10_000 },
   };
+}
+
+// Per signed-in wallet. One /copy page load sends about six reads at once, so 8 avoids load-time 429s;
+// the per-minute cap is unchanged.
+export const copyUserAdmissionLimits = { requestsPerMinute: 30, concurrency: 8, leaseMs: 25_000 } as const;
+
+// Block tag for the displayed account summary and positions. In latest mode owner receipts confirm at the
+// latest block, so the summary reads there too; "safe" lags 3 to 6 minutes. Finalized mode is unchanged.
+export function accountReadTag(level = finalityLevel()): "latest" | "safe" {
+  return level === "latest" ? "latest" : "safe";
 }
 
 // Latest mode only: right before executing, the source trade must still be in a successful receipt at its

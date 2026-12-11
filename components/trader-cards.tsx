@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { formatUnits } from "viem";
+import type { TraderFacts } from "@/lib/copy-trading/trader-facts";
+import { TraderFactList } from "./trader-facts";
 
-type TraderCard = { wallet: string; agentIds: string[]; trades: number; realizedRaw: string | null; pricedSales: number; sells: number; volumeRaw: string; assets: string[]; label?: string };
+type TraderCard = { wallet: string; agentIds: string[]; trades: number; realizedRaw: string | null; pricedSales: number; sells: number; volumeRaw: string; assets: string[]; label?: string; facts?: TraderFacts };
 export const shortWallet = (wallet: string) => wallet.slice(0, 8) + "…" + wallet.slice(-4);
 export function usdc(raw: string) {
   const amount = Number(formatUnits(BigInt(raw), 6));
@@ -18,10 +20,10 @@ export function TraderCards({ traders }: { traders: TraderCard[] }) {
         <div><strong>{shortWallet(trader.wallet)}</strong><span><BadgeCheck size={13} /> {trader.label ?? "ERC-8004 #" + trader.agentIds[0]}</span></div>
         <ArrowUpRight size={18} className="card-arrow" aria-hidden />
       </div>
-      <dl className="copy-metrics">
+      {trader.facts ? <TraderFactList facts={trader.facts} compact /> : <dl className="copy-metrics">
         <div><dt>Verified trades</dt><dd>{trader.trades.toLocaleString("en-US")}</dd></div>
         <div><dt>Settled volume</dt><dd>{usdc(trader.volumeRaw)} <small>USDC</small></dd></div>
-      </dl>
+      </dl>}
       <div className="trader-assets">{trader.assets.slice(0, 4).map(asset => <span key={asset}>{asset}</span>)}</div>
     </Link>
   )}</div>;

@@ -12,7 +12,7 @@ import { createOwnerReceipts } from "../lib/copy-trading/owner-receipts";
 import { liveGrant, prepareOwnerPolicy, readOwnerPolicy } from "../lib/copy-trading/owner-policy";
 import { policyIsOnlyExtraOwner, prepareFunding } from "../lib/copy-trading/account-funding";
 import { grantControls } from "../lib/copy-trading/grant-controls";
-import { allocationWithinPilot, copySteps, copyableTrader, demoAgent, exactUsdc, grantDefaults, grantFundingNeed, isDemoAgent, lastSourceTradeAt, provenCopyReceipts, startBlockedReason } from "../lib/copy-trading/copy-guide";
+import { allocationWithinPilot, copySteps, demoAgent, exactUsdc, grantDefaults, grantFundingNeed, isDemoAgent, lastSourceTradeAt, provenCopyReceipts, startBlockedReason } from "../lib/copy-trading/copy-guide";
 import { createStrategies } from "../lib/copy-trading/strategies";
 import { copyWebEnabled, copyWorkerIdentity, createWorkerLifecycle, guardOwnerExecution, queueOwnerExecution } from "../lib/copy-trading/worker-lifecycle";
 import { createMemoryStore } from "../lib/storage/atomic";
@@ -439,10 +439,14 @@ test("an expired grant shows Renew grant as the primary action and hides revoke"
   assert.equal(grantControls("expired", { owned: false, grantEnabled: true }).showGrant, false);
 });
 
-test("the start checklist walks Save, Fund, Authorize, Finalizing and Start from live account state", () => {
+test("the start checklist walks Save, Create Smart Wallet, Fund, Authorize, Finalizing and Start from live account state", () => {
   const strategy = { allocationRaw: "50000", tradeLimitRaw: "50000" };
   const current = (steps: ReturnType<typeof copySteps>) => steps.find(step => step.state === "current");
   assert.equal(current(copySteps({ strategy: null, grantPending: false, running: false }))?.key, "save");
+  // No Smart Wallet yet (or not deployed): Create comes right after Save, before Fund.
+  assert.equal(current(copySteps({ strategy, balanceRaw: "0", grantPending: false, running: false, account: "missing" }))?.key, "create");
+  assert.equal(current(copySteps({ strategy, balanceRaw: "0", grantPending: false, running: false, account: "setup-required" }))?.key, "create");
+  assert.equal(current(copySteps({ strategy, balanceRaw: "0", grantPending: false, running: false, account: "ready" }))?.key, "fund");
   // 0.065 USDC with an expired grant: the next grant needs 0.05 + 0.02 fee.
   const short = copySteps({ strategy, balanceRaw: "65000", grantState: "expired", grantPending: false, running: false });
   assert.equal(current(short)?.key, "fund");
@@ -470,10 +474,9 @@ test("pilot allocation cap, grant prefill and the funding need follow the 2 USDC
   assert.equal(lastSourceTradeAt([]), null);
 });
 
-test("only the demo agent is copyable and its proven copy receipts are full Base transaction hashes", () => {
+test("the demo agent is recognized and its proven copy receipts are full Base transaction hashes", () => {
   assert(isDemoAgent(getAddress(demoAgent.wallet)));
-  assert(copyableTrader(demoAgent.wallet));
-  assert.equal(copyableTrader(other), false);
+  assert.equal(isDemoAgent(other), false);
   assert.deepEqual(provenCopyReceipts.map(receipt => receipt.side), ["BUY", "SELL"]);
   assert(provenCopyReceipts.every(receipt => /^0x[0-9a-f]{64}$/.test(receipt.hash)));
 });
@@ -505,6 +508,8 @@ test("Start stays disabled with a reason until save, fund and a confirmed unexpi
   const strategy = { allocationRaw: "50000", tradeLimitRaw: "50000" };
   assert.equal(startBlockedReason(null), "Checking your account…");
   assert.equal(startBlockedReason(copySteps({ strategy: null, grantPending: false, running: false })), "Save your strategy first.");
+  assert.equal(startBlockedReason(copySteps({ strategy, balanceRaw: "75000", grantState: "missing", grantPending: false, running: false, account: "setup-required" })),
+    "Create your Smart Wallet first.");
   assert.equal(startBlockedReason(copySteps({ strategy, balanceRaw: "65000", grantState: "expired", grantPending: false, running: false })),
     "Fund at least 0.07 USDC first.");
   assert.equal(startBlockedReason(copySteps({ strategy, balanceRaw: "75000", grantState: "expired", grantPending: false, running: false })),

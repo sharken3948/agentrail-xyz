@@ -6,6 +6,7 @@ import { copyReleaseAsset } from "@/lib/b20/copy-release";
 import { createBaseRpc } from "@/lib/base/rpc";
 import { parseBaseAddress } from "@/lib/wallets/model";
 import { accountAbi, accountFactory, accountFactoryArgs, factoryAbi, grantOrderLimit, policyWalletCall, pilotDuration, pilotPerOrder, pilotTurnover, type TradingAccount } from "./account-model";
+import { withBuilderSuffix } from "./builder-code";
 import type { CopyDecision } from "./model";
 import { evaluateSignal, reviewNext } from "./engine";
 import type { Monitor, SourceTrade } from "./monitor";
@@ -174,8 +175,9 @@ export async function executeForkCopy(fork: CopyTransport,
   if (finalityLevel() === "latest" && !await sourceTradeStillConfirmed(fork.rpc, trade)) throw new CopyCheckError("source-unconfirmed");
 
   const sell = trade.side === "SELL";
-  const calldata = encodeFunctionData({ abi: forkPolicyAbi, functionName: "trade", args: [account.address,
-    { token, sell, usdc, tokenLimit, deadline, sourceHash: trade.hash, sourceLogIndex: trade.logIndex, grantVersion: grant[5] }] });
+  // ERC-8021 attribution, if configured. The journal stores the suffixed calldata, so recovery and receipt checks match it.
+  const calldata = withBuilderSuffix(encodeFunctionData({ abi: forkPolicyAbi, functionName: "trade", args: [account.address,
+    { token, sell, usdc, tokenLimit, deadline, sourceHash: trade.hash, sourceLogIndex: trade.logIndex, grantVersion: grant[5] }] }));
   assertFresh();
   const prepared = fork.prepare && await fork.prepare(executor, policy, calldata, assertFresh);
   const intent = { sender: executor, target: policy, calldata, account: account.address, pool: market[0], token,

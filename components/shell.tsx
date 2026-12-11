@@ -10,8 +10,7 @@ import { CopyWalletControl, CopyWalletProvider, usGeoBanner } from "./copy-walle
 const links = [
   ["/traders", "Explore Traders"],
   ["/copy", "My Copy Trading"],
-  ["/copy/portfolio", "Portfolio"],
-  ["/copy/activity", "Activity"],
+  // Portfolio and Activity stay reachable at /copy/portfolio and /copy/activity but are out of the menu for the beta.
   ["/copy/account", "Wallet & Account"],
   ["/developers/agent-api", "Agent API"],
 ];

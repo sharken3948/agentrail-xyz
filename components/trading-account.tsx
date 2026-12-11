@@ -8,10 +8,11 @@ import { api, walletSessionFailed } from "@/lib/copy-trading/browser-api";
 import { accountOwnerBytes, accountRecovery, buildAccountRequest, buildPolicyRequest, defaultGrantDuration, grantDurationLabels, grantDurations, grantExecutionFee, grantOrderLimit, matchesOwnerRequest, ownerRequestId, nvdaDecimals, parseNvdaWithdrawal, pilotPerOrder, pilotTurnover, type GrantDuration, type AccountAction, type UnsignedAccountRequest, type TradingAccountView } from "@/lib/copy-trading/account-model";
 import { followupChanged, followupKey, readFollowup, submitOwnerTransaction, walletRejected, withWalletPrompt, writeFollowup, type WalletFollowup } from "@/lib/copy-trading/browser-transactions";
 import { parseUsdcBudget } from "@/lib/performance/copy-plan";
-import { pollWhileVisible } from "@/lib/copy-trading/browser-poll";
+import { announceAccountChange, pollWhileVisible } from "@/lib/copy-trading/browser-poll";
 import { expiredGrantNotice, grantControls } from "@/lib/copy-trading/grant-controls";
 import { fundingDisabledReason } from "@/lib/copy-trading/model";
-import { grantDefaults, grantFundingNeed, waitTexts } from "@/lib/copy-trading/copy-guide";
+import { copyScopeNotice, grantDefaults, grantErrorText, grantFormBlock, grantFundingNeed, grantNeedText, nextStepTarget, savedLimitsText, waitTexts, type NextStepTarget } from "@/lib/copy-trading/copy-guide";
+import { BetaNotice } from "./beta-notice";
 import { copyExecutionFee, deployedCopyPolicy } from "@/lib/b20/copy-release";
 import { baseChain, injectedWallet, useCopyWallet, usTradingNotice } from "./copy-wallet";
 import { useCopyReads } from "./copy-reads";
@@ -26,9 +27,11 @@ function feeNotice(perOrder: bigint | null, total: bigint | null) {
   if (!perOrder || !total || total < perOrder) return null;
   return `Execution fee: ${formatUnits(grantExecutionFee(perOrder, total), 6)} USDC (${grantOrderLimit(perOrder, total)} orders x ${formatUnits(copyExecutionFee.perOrderRaw, 6)}), non-refundable`;
 }
+// Display only: a prepared request review scrolls into view once, when it appears.
+const revealOnMount = (element: HTMLElement | null) => element?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 const nvdaAmount = (raw: string) => formatUnits(BigInt(raw), nvdaDecimals) + " NVDAc";
 const states = {
-  "setup-required": "On-chain setup required",
+  "setup-required": "Onchain setup required",
   "owner-only": "Primary wallet is the sole owner",
   "additional-owners": "Other owners detected",
   "ownership-unverified": "Ownership could not be verified",
@@ -71,9 +74,20 @@ export function AccountLink() {
   </section>;
 }
 
-export function TradingAccountPanel({ owner, version, planned, tradeLimit, copying = false, canStop, stopping, onStop, onSessionExpired }: {
+// Display only: which blocks the one-page flow on /copy shows for its current step. Without it (Wallet & Account)
+// everything renders as before. The request form, the review, wallet follow-up and receipts always render.
+export type AccountFocus = "setup" | "fund" | "grant" | "live" | "stopped";
+const focusParts: Record<AccountFocus, readonly string[]> = {
+  setup: ["setup"], fund: ["metrics", "fund", "permission"], grant: ["permission"], live: ["metrics", "withdraw", "permission", "advanced"],
+  // After Stop on /copy: one small wallet card that never hides Fund, Withdraw, Revoke or Renew.
+  stopped: ["metrics", "fund", "withdraw", "permission", "advanced"],
+};
+
+export function TradingAccountPanel({ owner, version, planned, tradeLimit, copying = false, canStop, stopping, onStop, onSessionExpired, only }: {
   owner: Address; version: number; planned?: string; tradeLimit?: string; copying?: boolean; canStop: boolean; stopping: boolean; onStop(): void; onSessionExpired(): void;
+  only?: AccountFocus;
 }) {
+  const show = (part: string) => !only || focusParts[only].includes(part);
   const wallet = useCopyWallet();
   const reads = useCopyReads();
   const [view, setView] = useState<TradingAccountView | null>(null);
@@ -183,6 +197,7 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
     if (stored && "hash" in stored && stored.hash === transaction.hash) writeFollowup(owner, null);
     if (!latestReceipts.current || result.receipt.state !== "pending") await Promise.all([refresh(signal), refreshDetails(signal)]);
     if (result.receipt.state !== "pending" && permissionsOpen.current) void refreshPermissions();
+    if (result.receipt.state !== "pending") announceAccountChange();
   }, [owner, reads, refresh, refreshDetails, refreshPermissions, revision, version]);
 
   useEffect(() => {
@@ -207,6 +222,7 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
               setDetails(previous => ({ ...previous, wallet: owner, receipts: status.receipts }));
               void refresh().catch(error => { if (revision.current === version && walletSessionFailed(error)) onSessionExpired(); });
               if (permissionsOpen.current && changed.some(item => item.action === "grant" || item.action === "revoke" || item.action === "revoke-grant")) void refreshPermissions();
+              announceAccountChange();
             }
             setReceiptError(Boolean(status.unavailable));
           }
@@ -403,13 +419,56 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
     (shortfall > BigInt(0) ? `Suggested top-up: ${amount(String(shortfall))}.` : "The trading account already covers this.") : "";
   const controls = grantControls(permissions?.grant?.state, { owned, grantEnabled: Boolean(permissions?.copyGrantEnabled) });
   const grantExpired = controls.expired;
+  // Display only: the guided /copy page (only set) shows an active grant as one line with Revoke, without a second Authorize.
+  const compactActive = Boolean(only) && permissions?.grant?.state === "confirmed" && !grantExpired;
+  const showGrantButton = controls.showGrant && !compactActive;
+  const savedLimits = savedLimitsText(planned, tradeLimit);
+  // Display only: the grant form says why Review cannot run, right under the button, before and after the click.
+  const connected = wallet.wallet;
+  const grantInput = { perOrderRaw: parseUsdcBudget(input), totalRaw: parseUsdcBudget(total), allocationRaw: planned, tradeLimitRaw: tradeLimit,
+    balanceRaw: snapshot?.balanceRaw, walletConnected: Boolean(connected.account && connected.chainId === baseChain && isAddressEqual(owner, connected.account)) };
+  const grantBlock = action === "grant" && !prepared && !loading ? grantFormBlock(grantInput) : null;
+  const grantError = action === "grant" && !prepared && message ? grantErrorText(message) : null;
+  const grantNeed = action === "grant" ? grantNeedText(grantInput) : null;
+
+  // A deep link from the Next step card opens its control once the reads it needs have loaded.
+  // It only opens the form or focuses the field: every request still goes through review and the wallet.
+  const deepLink = useRef<NextStepTarget | null | undefined>(undefined);
+  useEffect(() => {
+    if (deepLink.current === undefined) deepLink.current = nextStepTarget(window.location.search);
+    const target = deepLink.current;
+    if (!target || !view || loading) return;
+    let focus: string | null = null;
+    if (target === "setup") {
+      if (!view.account) focus = "account-bind";
+      else if (!view.snapshot) return;
+      else if (view.snapshot.state === "setup-required") { choose("setup"); focus = "account-request-form"; }
+    } else if (target === "fund") {
+      if (!view.snapshot) return;
+      if (owned && view.walletFunding) focus = "fund-amount";
+    } else {
+      if (!permissions && !permissionsError) return;
+      if (controls.showGrant && !wallet.usBlocked) { choose("grant"); focus = "account-request-form"; }
+      else focus = "copy-permission";
+    }
+    deepLink.current = null;
+    if (focus) {
+      const id = focus;
+      requestAnimationFrame(() => {
+        const element = document.getElementById(id);
+        element?.scrollIntoView({ behavior: "smooth", block: "center" });
+        (element instanceof HTMLInputElement ? element : element?.querySelector("input"))?.focus({ preventScroll: true });
+      });
+    }
+    // choose() only resets local form state; the reads listed below decide when the link can be handled.
+  }, [view, permissions, permissionsError, loading, owned, controls.showGrant, wallet.usBlocked]);
 
   return <>
     {view && !view.walletFunding && <p>{fundingDisabledReason}</p>}
-    {message && <p role="status" className="workspace-message">{message}</p>}
+    {message && !grantError && <p role="status" className="workspace-message">{message}</p>}
     {!view && !message && <p role="status">Loading account status…</p>}
     {!view && (message || loading) && <button className="copy-secondary" disabled={loading} onClick={() => run(async () => { await refresh(); })}>Retry account status</button>}
-    {view && !account && <button className="primary" disabled={loading} onClick={() => run(async () => {
+    {view && !account && <button id="account-bind" className="primary" disabled={loading} onClick={() => run(async () => {
       await guardWallet();
       await api("account", { action: "bind" }, undefined, owner);
       await refresh();
@@ -420,7 +479,7 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
         permissions?.policyOnlyOwner ? "Copy policy installed" : permissions || permissionsError ? states[snapshot.state] : "Checking owners…"}</p>
       {!snapshot && <button className="copy-secondary" disabled={loading} onClick={() => run(async () => { await refresh(); })}>Retry account status</button>}
     </>}
-    {(account || cachedBalances) && <dl className="copy-metrics">
+    {(account || cachedBalances) && show("metrics") && <dl className="copy-metrics">
         <div><dt>Trading account USDC</dt><dd>{displayBalances ? amount(displayBalances.balanceRaw) : "—"}</dd></div>
         <div><dt>Trading account NVDAc</dt><dd>{displayedNvda !== undefined ? nvdaAmount(displayedNvda) : "—"}</dd></div>
         <div><dt>Primary wallet USDC</dt><dd>{displayBalances ? amount(displayBalances.primaryUsdcRaw) : "—"}</dd></div>
@@ -429,44 +488,46 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
         <div><dt>Balance above plan</dt><dd>{displayBalances ? amount(displayBalances.availableRaw) : "—"}</dd></div>
     </dl>}
     {account && <>
-      {view?.walletFunding && owned && <form className="copy-form account-transfer" onSubmit={event => { event.preventDefault(); sendFunds("fund", fundValue); }}>
-        <label>Fund amount (USDC)<input inputMode="decimal" maxLength={24} required value={fundValue}
+      {view?.walletFunding && owned && show("fund") && <form className="copy-form account-transfer" onSubmit={event => { event.preventDefault(); sendFunds("fund", fundValue); }}>
+        <label>Fund amount (USDC)<input id="fund-amount" inputMode="decimal" maxLength={24} required value={fundValue}
           onChange={event => setFundInput(event.target.value)} /></label>
         {fundHint && <small>{fundHint}</small>}
         <button className="primary" aria-busy={preparingTransfer === "fund"} disabled={Boolean(fundBlock)} aria-describedby={fundBlock ? "fund-block" : undefined}>{transferLabel("fund", "Fund")}</button>
         {fundBlock && <small id="fund-block">{fundBlock}</small>}
       </form>}
-      {owned && <form className="copy-form account-transfer" onSubmit={event => { event.preventDefault(); sendFunds("withdraw", withdrawInput); }}>
+      {owned && show("withdraw") && <form className="copy-form account-transfer" onSubmit={event => { event.preventDefault(); sendFunds("withdraw", withdrawInput); }}>
         <label>Withdraw amount (USDC)<input inputMode="decimal" maxLength={24} required value={withdrawInput}
           onChange={event => setWithdrawInput(event.target.value)} /></label>
         <button className="primary" aria-busy={preparingTransfer === "withdraw"} disabled={Boolean(withdrawBlock)} aria-describedby={withdrawBlock ? "withdraw-block" : undefined}>{transferLabel("withdraw", "Withdraw")}</button>
         {withdrawBlock && <small id="withdraw-block">{withdrawBlock}</small>}
       </form>}
-      {owned && nvdaBalance && nvdaBalance !== "0" && !copying && <p role="note">You hold {nvdaAmount(nvdaBalance)}. Copying is off, so the trader&apos;s sells won&apos;t be copied for you. Withdraw it to your wallet to sell it yourself.</p>}
-      {owned && nvdaBalance && nvdaBalance !== "0" && <button className="copy-secondary" disabled={Boolean(transferBlock("withdraw-nvdac"))}
+      {owned && show("withdraw") && nvdaBalance && nvdaBalance !== "0" && !copying && <p role="note">You hold {nvdaAmount(nvdaBalance)}. Copying is off, so the trader&apos;s sells won&apos;t be copied for you. Withdraw it to your wallet to sell it yourself.</p>}
+      {owned && show("withdraw") && nvdaBalance && nvdaBalance !== "0" && <button className="copy-secondary" disabled={Boolean(transferBlock("withdraw-nvdac"))}
         aria-busy={preparingTransfer === "withdraw-nvdac"} onClick={() => sendFunds("withdraw-nvdac", nvdaBalance)}>
         {transferLabel("withdraw-nvdac", `Withdraw ${nvdaAmount(nvdaBalance)}`)}
       </button>}
-      {snapshot?.state === "setup-required" && <div className="strategy-controls">
+      {snapshot?.state === "setup-required" && show("setup") && <div className="strategy-controls">
         <button className="primary" disabled={loading} onClick={() => choose("setup")}>{labels.setup}</button>
         <p>Deploy the Smart Wallet once before funding it.</p>
       </div>}
-      <section id="copy-permission" className="account-request" aria-labelledby="copy-permission-title">
+      {show("permission") && <section id="copy-permission" className="account-request" aria-labelledby="copy-permission-title">
         <h3 id="copy-permission-title">Copy permission</h3>
         {owned && !permissions && !permissionsError && <p role="status">Loading permissions…</p>}
         {permissionsError && <p role="status">{permissionsError} <button className="copy-secondary" type="button" onClick={() => void refreshPermissions()}>Retry permissions</button></p>}
         {grantExpired && permissions?.grant?.terms && <p><strong>{expiredGrantNotice}</strong> Expired {new Date(permissions.grant.terms.expiry * 1000).toLocaleString()}.</p>}
-        {permissions?.grant && !grantExpired && <p>{waitTexts(permissions?.finalityLevel).grant} {permissions.grant.state}{permissions.grant.terms && <> · {amount(permissions.grant.terms.perOrderRaw)} per order · {amount(permissions.grant.terms.totalRaw)} total · expires {new Date(permissions.grant.terms.expiry * 1000).toLocaleString()}{permissions.grant.state === "confirmed" && <> · {timeLeft(permissions.grant.terms.expiry)} left</>}</>}
+        {compactActive && permissions?.grant?.terms && <p>Copy grant active, expires {new Date(permissions.grant.terms.expiry * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC · {amount(permissions.grant.terms.perOrderRaw)} per order · {amount(permissions.grant.terms.totalRaw)} total{permissions.grant.installed && " · Policy installed"}</p>}
+        {permissions?.grant && !grantExpired && !(compactActive && permissions.grant.terms) && <p>{waitTexts(permissions?.finalityLevel).grant} {permissions.grant.state}{permissions.grant.terms && <> · {amount(permissions.grant.terms.perOrderRaw)} per order · {amount(permissions.grant.terms.totalRaw)} total · expires {new Date(permissions.grant.terms.expiry * 1000).toLocaleString()}{permissions.grant.state === "confirmed" && <> · {timeLeft(permissions.grant.terms.expiry)} left</>}</>}
           {permissions.grant.installed && " · Policy installed"}</p>}
         <div className="strategy-controls">
-          {controls.showGrant && <button className={controls.grantPrimary ? "primary" : "copy-secondary"} disabled={loading || wallet.usBlocked} title={wallet.usBlocked ? usTradingNotice : undefined} onClick={() => choose("grant")}>{controls.grantLabel}</button>}
-          {controls.showGrant && wallet.usBlocked && <small>{usTradingNotice}</small>}
+          {showGrantButton && <button className={controls.grantPrimary ? "primary" : "copy-secondary"} disabled={loading || wallet.usBlocked} title={wallet.usBlocked ? usTradingNotice : undefined} onClick={() => choose("grant")}>{controls.grantLabel}</button>}
+          {showGrantButton && savedLimits && <small>{savedLimits}</small>}
+          {showGrantButton && wallet.usBlocked && <small>{usTradingNotice}</small>}
           {permissions && controls.renewUnavailable && <small>Renewal is unavailable while the copy worker is offline.</small>}
           {controls.showRevoke && <button className="copy-secondary" disabled={loading} onClick={() => choose("revoke-grant")}>{labels["revoke-grant"]}</button>}
           {controls.showRevoke && <small>Revoking or stopping does not sell your NVDAc.</small>}
         </div>
-      </section>
-      <details className="account-request">
+      </section>}
+      {show("advanced") && <details className="account-request">
           <summary>Advanced</summary>
           <p>{grantExpired && permissions?.grant?.installed ?
             "The expired copy policy cannot trade; removing it as an owner is optional cleanup and needs a wallet signature." :
@@ -475,12 +536,15 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
             {snapshot?.state === "additional-owners" && <button className="copy-secondary" disabled={loading} onClick={() => choose("revoke")}>{labels.revoke}</button>}
             <button className="copy-secondary" onClick={() => download("agentrail-base-recovery.txt", accountRecovery(account))}>Download recovery instructions</button>
           </div>
-      </details>
-      {action && <form className="copy-form account-request" onSubmit={prepare}>
+      </details>}
+      {action && <form id="account-request-form" className="copy-form account-request" data-action={action} onSubmit={prepare}>
         <h3>{action === "grant" ? controls.grantLabel : labels[action]}</h3>
         {action === "setup" ? <p>Create your Smart Wallet through the verified Coinbase factory.</p> :
           action === "revoke-grant" ? <p>Revoke the executor’s NVDAc authority on Base. You can remove the policy owner separately.</p> :
           action === "grant" ? <>
+            {savedLimits && <p>{savedLimits} The limits below start from it, within the pilot caps.</p>}
+            <p>{copyScopeNotice}</p>
+            <BetaNotice />
             <label>Per-order limit (USDC)<input value={input} inputMode="decimal" maxLength={16} required disabled={loading}
               onChange={event => { setInput(event.target.value); setPrepared(null); }} /></label>
             <label>Cumulative limit (USDC)<input value={total} inputMode="decimal" maxLength={16} required disabled={loading}
@@ -491,14 +555,16 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
                 <option key={key} value={key}>{grantDurationLabels[key]}{key === defaultGrantDuration ? " (default)" : ""}</option>)}
             </select></label>
             {feeNotice(parseUsdcBudget(input), parseUsdcBudget(total)) && <p><strong>{feeNotice(parseUsdcBudget(input), parseUsdcBudget(total))}</strong></p>}
+            {grantNeed && <p className="grant-need">{grantNeed}</p>}
             <p>NVDAc only. Executor {deployedCopyPolicy.executor}. The grant expires {grantDurationLabels[duration]} after this request is prepared. The fee is sent to {copyExecutionFee.recipient} in the same transaction. Per-order and total limits still cap every copy order, and you can revoke at any time.</p>
           </> :
           <label>Additional owner index
             <input disabled={loading} inputMode="numeric" required maxLength={10} value={input}
               onChange={event => { setInput(event.target.value); setPrepared(null); }} /></label>}
-        <button className="primary" disabled={loading}>Review unsigned request</button>
+        <button className="primary" disabled={loading || Boolean(grantBlock)}>Review unsigned request</button>
+        {action === "grant" && (grantBlock ?? grantError) && <p className="grant-review-error" role="alert">{grantBlock ?? grantError}</p>}
       </form>}
-      {prepared && <div className="account-request">
+      {prepared && <div className="account-request" data-action={prepared.action} ref={revealOnMount}>
         <strong>Review transaction · Base 8453</strong>
         <p className="full-wallet">Transaction target {prepared.to}</p>
         {prepared.revokedOwner && <p className="full-wallet">Owner {prepared.revokedIndex} · {prepared.revokedOwner}</p>}
@@ -513,8 +579,8 @@ export function TradingAccountPanel({ owner, version, planned, tradeLimit, copyi
       {!details && !detailsError && <p role="status">Loading transaction history…</p>}
       {detailsError && <div><p role="status">{detailsError}</p><button className="copy-secondary" type="button" onClick={() => void refreshDetails()}>Retry transaction history</button></div>}
       {receiptError && pendingReceipts && <p role="status">Base could not verify some pending receipts. Agentrail will retry.</p>}
-      {followup && ("hash" in followup ? <p role="status">Submitted to Base. Checking the receipt automatically. <a className="text-link" href={"https://basescan.org/tx/" + followup.hash}>Receipt</a></p> :
-        <div className="account-request">
+      {followup && ("hash" in followup ? <p role="status" data-action={followup.action}>Submitted to Base. Checking the receipt automatically. <a className="text-link" href={"https://basescan.org/tx/" + followup.hash}>Receipt</a></p> :
+        <div className="account-request" data-action={followup.action}>
           <p role="status">{loading ? "Approve or reject the transaction in your wallet." :
             "Check your wallet activity. The wallet approval ended before Agentrail received a transaction hash."}</p>
           {!loading && <button className="copy-secondary" onClick={() => run(() => withWalletPrompt(owner, async () => {

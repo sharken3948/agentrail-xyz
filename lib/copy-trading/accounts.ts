@@ -8,7 +8,7 @@ import type { createBaseRpc } from "@/lib/base/rpc";
 import { parseUsdcBudget } from "@/lib/performance/copy-plan";
 import { updateRecord, type AtomicStore } from "@/lib/storage/atomic";
 import { parseBaseAddress } from "@/lib/wallets/model";
-import { settledTag } from "./finality";
+import { accountReadTag, settledTag } from "./finality";
 import {
   accountAbi, accountChainId, accountFactory, accountFactoryArgs, accountImplementation, accountOwnerBytes, buildAccountRequest, factoryAbi, fundingAbi, parseNvdaWithdrawal,
   type AccountSnapshot, type Funding, type TradingAccount, type TradingAccountView, type UnsignedAccountRequest,
@@ -74,7 +74,7 @@ export function createTradingAccounts(store: AtomicStore) {
     async positions(owner: Address, rpc: Rpc) {
       const stored = await read(owner);
       if (!stored) return null;
-      const { snapshot, block } = await readAccount(rpc, stored.account);
+      const { snapshot, block } = await readAccount(rpc, stored.account, undefined, accountReadTag());
       if (snapshot.state !== "owner-only" && snapshot.state !== "additional-owners") return null;
       const balances = await rpc.multicall({ ...block, allowFailure: false, contracts: b20Assets.flatMap(({ address }) => [
         { address, abi: erc20Abi, functionName: "balanceOf" as const, args: [stored.account.address] as const },
@@ -89,7 +89,7 @@ export function createTradingAccounts(store: AtomicStore) {
     async view(owner: Address, planned: string | undefined, rpc: Rpc, includeNvdaBalance = false): Promise<TradingAccountView> {
       const stored = await read(owner);
       if (!stored) return { wallet: owner, account: null, snapshot: null, funding: null };
-      const onchain = await readAccount(rpc, stored.account, planned).catch(() => null);
+      const onchain = await readAccount(rpc, stored.account, planned, accountReadTag()).catch(() => null);
       const snapshot = onchain?.snapshot ?? null;
       const nvdaBalance = includeNvdaBalance && onchain &&
         (snapshot?.state === "owner-only" || snapshot?.state === "additional-owners")

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { copyableTrader, notCopyableNotice } from "@/lib/copy-trading/copyable";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Clock3, ShieldCheck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { formatUnits } from "viem";
@@ -6,7 +7,11 @@ import { shortWallet, usdc } from "@/components/trader-cards";
 import { getMonitor } from "@/lib/copy-trading/runtime";
 import { walletSnapshot } from "@/lib/performance/local-snapshot";
 import { parseBaseAddress } from "@/lib/wallets/model";
-import { copyableTrader, demoAgent, demoAgentLabel, exactUsdc, historicalOnlyNotice, isDemoAgent, provenCopyReceipts } from "@/lib/copy-trading/copy-guide";
+import { capacityFullNotice, copyScopeNotice, demoAgent, demoAgentLabel, demoAgentNotice, exactUsdc, isDemoAgent, provenCopyReceipts } from "@/lib/copy-trading/copy-guide";
+import { monitorFacts, snapshotFacts } from "@/lib/copy-trading/trader-facts";
+import { BetaNotice } from "@/components/beta-notice";
+import { copySlotsFull } from "@/lib/copy-trading/capacity";
+import { TraderFactList } from "@/components/trader-facts";
 
 export const metadata = { title: "Trader Profile" };
 
@@ -18,17 +23,27 @@ export default async function TraderPage({ params }: { params: Promise<{ wallet:
   const checkedRange = monitor && monitor.from <= monitor.through;
   const agentIds = past?.trades.length ? past.agents.map(agent => agent.id) :
     monitor?.trades.length && ["checked", "catching-up"].includes(monitor.status) ? [monitor.agentId] : [];
+  // The same rule as the server's eligibleTrader: snapshot trades, or a checked monitor with trades.
   const eligible = agentIds.length > 0;
-  const copyable = copyableTrader(wallet);
+  // Copying is offered only with at least one NVDAc trade on record; the page itself stays reachable.
+  const copyable = eligible && copyableTrader(wallet, monitor);
   const demo = isDemoAgent(wallet);
+  const slotsFull = copyable && await copySlotsFull();
+  const facts = past?.trades.length ? snapshotFacts(past) : monitor?.trades.length ? monitorFacts(monitor) : null;
   return <div className="product copy-page">
     <Link className="text-link copy-back" href="/traders"><ArrowLeft size={16} /> Explore traders</Link>
     <header className="product-heading profile-heading">
       <div><span className="copy-kicker">{demo ? <><BadgeCheck size={16} /> {demoAgentLabel} · ERC-8004 #{demoAgent.agentId}</> : eligible ? <><BadgeCheck size={16} /> Verified B20 activity</> : "Historical lookup"}</span>
         <h1>{shortWallet(wallet)}</h1><p className="full-wallet">{wallet}</p></div>
-      {copyable ? <Link className="primary" href={"/copy?trader=" + wallet}>Set up copy strategy <ArrowRight size={17} /></Link> :
-        <p className="copy-footnote" role="note">{historicalOnlyNotice} <Link className="text-link" href={"/traders/" + demoAgent.wallet}>Open #{demoAgent.agentId}</Link></p>}
+      {copyable && <Link className="primary" href={"/copy?trader=" + wallet}>Set up copy strategy <ArrowRight size={17} /></Link>}
     </header>
+    {demo && <p className="copy-footnote" role="note">{demoAgentNotice}</p>}
+    {slotsFull && <p className="capacity-notice" role="alert">{capacityFullNotice}</p>}
+    {eligible && <section className="copy-card copy-section" aria-labelledby="copy-facts-title">
+      <h2 id="copy-facts-title">Copy facts</h2>
+      {facts && <TraderFactList facts={facts} />}
+      {copyable ? <><p>{copyScopeNotice}</p><BetaNotice /></> : <p className="copy-error" role="note">{notCopyableNotice}</p>}
+    </section>}
     {demo && <section className="copy-card copy-section" aria-labelledby="proven-title">
       <h2 id="proven-title"><BadgeCheck size={19} /> Proven on Base Mainnet</h2>
       <p>In a controlled pilot, the Agentrail worker copied this agent&apos;s trades automatically from a follower Smart Wallet. These are the follower&apos;s copy receipts.</p>

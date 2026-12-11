@@ -7,7 +7,7 @@ import { usWalletBlock } from "@/lib/storage/deployment";
 
 export const metadata: Metadata = {
   title: { default: "Agentrail", template: "%s | Agentrail" },
-  description: "Explore verified B20 traders on Base, set your USDC limits and monitor a copy strategy.",
+  description: "Copy the NVDAc trades of verified ERC-8004 traders on Base from your own Smart Wallet, within limits you sign. Beta, not available in the US.",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

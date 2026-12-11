@@ -655,12 +655,57 @@ button.secondary:hover { border-color: var(--sky); }
 
 /* Site-wide disclaimer and the My Copy Trading step checklist. */
 .site-footer { max-width: 1180px; margin: 32px auto 24px; padding: 14px 20px 0; border-top: 1px solid #1d3149; color: #9aafc9; font-size: 12px; }
-.copy-steps { margin-top: 18px; padding: 12px; border: 1px solid var(--copy-line); border-radius: 9px; }
-.copy-steps h3 { margin: 0 0 8px; font-size: 14px; }
-.copy-steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.copy-step { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--copy-muted); }
-.copy-step svg { flex: none; margin-top: 2px; }
-.copy-step span { display: grid; gap: 2px; }
-.copy-step-done svg { color: #53c9c5; }
-.copy-step-current { color: inherit; font-weight: 650; }
-.copy-step-current svg { color: #8bd8ff; }
+.account-request p { overflow-wrap: anywhere; }
+.beta-notice { display: grid; gap: 6px; margin: 12px 0; padding: 12px 14px; border: 1px solid #c79a2b; border-radius: 10px; background: #2a2210; color: #f3e3b5; font-size: 13px; }
+.beta-notice strong { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.beta-notice ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.capacity-notice { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #d0603f; border-radius: 10px; background: #2d1610; color: #ffd9cc; font-weight: 650; }
+.trader-facts dd { overflow-wrap: anywhere; }
+.copy-steps-flow { display: flex; flex-direction: column; gap: 18px; }
+.flow-card h2 { margin-top: 0; }
+.flow-later { opacity: .55; }
+.trader-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.trader-ready { color: #9fe3c7; }
+.product p.grant-review-error { margin: 10px 0 0; color: #ffb4a8; font-weight: 600; }
+.grant-need { color: #d5e6fc; }
+/* Sections 2 and 3 on /copy: one container, the account panel's blocks placed under each heading by order.
+   Default (anything unlisted from the panel) is the wallet area. */
+.flow-group { display: flex; flex-direction: column; }
+.flow-group > * { order: 12; }
+.flow-group > .workspace-message { order: 1; }
+.flow-group > .flow-wallet-head { order: 10; }
+.flow-group > .copy-metrics, .flow-group > .strategy-controls { order: 13; }
+.flow-group > .account-transfer, .flow-group > .account-transfer ~ p[role="note"], .flow-group > .account-transfer ~ button { order: 14; }
+.flow-group > details { order: 15; }
+.flow-group > .flow-authorize-head { order: 20; }
+.flow-group > #copy-permission { order: 21; }
+.flow-group > .activity-heading, .flow-group > .activity-heading ~ * { order: 30; }
+.flow-group > [data-action] { order: 16; }
+.flow-group > [data-action="grant"], .flow-group > [data-action="revoke-grant"] { order: 22; }
+.flow-group.is-live > .flow-authorize-head { order: 2; }
+.flow-group.is-live > #copy-permission { order: 3; }
+.flow-group.is-live > [data-action="grant"], .flow-group.is-live > [data-action="revoke-grant"] { order: 4; }
+.flow-authorize-head { margin-top: 26px; padding-top: 22px; border-top: 1px solid #29456c; }
+.flow-group.is-live > .flow-wallet-head { margin-top: 26px; padding-top: 22px; border-top: 1px solid #29456c; }
+.flow-group.is-live > .flow-authorize-head { margin-top: 0; padding-top: 0; border-top: 0; }
+.flow-authorize-head h2, .flow-wallet-head h2 { display: flex; align-items: center; gap: 8px; }
+.flow-authorize-head h2 svg { color: #53c9c5; }
+.authorize-current > .flow-authorize-head h2 { color: #8bd8ff; }
+.authorize-current > .flow-authorize-head, .authorize-current > #copy-permission { border-left: 3px solid #8bd8ff; padding-left: 14px; }
+.authorize-current > #copy-permission { margin-left: 0; }
+.authorize-later > .flow-authorize-head, .authorize-later > #copy-permission { opacity: .55; }
+.authorize-later > #copy-permission { pointer-events: none; }
+.flow-group.is-stopped > #copy-permission, .flow-group.is-stopped > [data-action="grant"], .flow-group.is-stopped > [data-action="revoke-grant"] { order: 15; }
+.flow-group.is-stopped > details { order: 17; }
+.flow-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+.flow-summary > svg { color: #53c9c5; flex: none; }
+.flow-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 7px; }
+.flow-step { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--copy-muted); }
+.flow-step svg { flex: none; margin-top: 2px; }
+.flow-step span { display: grid; gap: 2px; }
+.flow-step-done svg { color: #53c9c5; }
+.flow-step-current { color: inherit; font-weight: 650; }
+.flow-step-current svg { color: #8bd8ff; }
+.flow-step-current small { font-weight: 400; color: var(--copy-muted); }
+.flow-live-status { font-weight: 650; }
+.view-copies { display: inline-flex; align-items: center; gap: 4px; font-weight: 650; }

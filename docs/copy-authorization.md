@@ -1,5 +1,7 @@
 # B20 copy policy and fork verification
 
+> **Current status (beta).** The live app keeps caps of 1 USDC per order and 2 USDC per grant, including the prepaid fee, below the policy limits described here. The live beta copies in instant mode (latest Base blocks, about a minute after the source trade); the finalized steps below record the original pilot runbook. See the README for current behavior.
+
 Agentrail’s dedicated account uses Coinbase Smart Wallet v1.1. Base’s deployed Account Policies manager provides expiry and uninstall. Its published modules cover Morpho. Spend Permissions govern transfers and do not validate a B20 swap or its settlement. The fork uses a non-upgradeable owner contract with a fixed swap interface. The executor address is registered with that contract and receives no Smart Wallet owner slot or ERC-1271 signing capability. [Base Account Policies](https://github.com/base/account-policies#deployments) · [Coinbase Smart Wallet v1.1](https://github.com/coinbase/smart-wallet/tree/v1.1.0/src) · [SpendPermissionManager](https://github.com/coinbase/spend-permissions)
 
 ## NVDAc-only pilot policy
@@ -8,8 +10,8 @@ Agentrail’s dedicated account uses Coinbase Smart Wallet v1.1. Base’s deploy
 - The wallet receives all output. The module constructs the exact approval, swap and allowance reset. It checks amounts and allowance again before recording the trade.
 - The wallet authorizes one executor, up to 50 USDC per order and up to 1,000 USDC cumulative, for at most seven days. Both BUY and SELL debit the cumulative budget by USDC notional. Every authorization advances a grant version. Orders carry that version, so replacing a grant for the same executor leaves earlier orders invalid. Wallet owners cannot be registered as executors. The grant also binds to the wallet's next owner index, so removing and reinstalling the policy requires a fresh grant. Reauthorization preserves spent source identifiers.
 - The quote expires within 60 seconds and before the grant. Chainlink anchors a 2% execution bound using raw token units. Both feeds must have valid answers updated within 24 hours, and the USDC feed must be between $0.98 and $1.02. The Copy Engine still applies its tighter quote slippage checks before submission.
-- The executor cannot supply a router, recipient, arbitrary calldata or native gas value. The policy debits budget and consumes the source transaction hash and log index atomically for each wallet. The on-chain contract protects against reuse of the same identifier. The Copy Engine verifies source provenance off-chain, so the executor remains trusted to submit genuine signals within the wallet’s bounds.
-- The primary wallet can call `revoke()`, remove the module owner, and withdraw directly on Base independent of Agentrail. Stop blocks the worker from submitting new orders. The on-chain revoke is the authoritative cancellation when another executor or an in-flight transaction is involved.
+- The executor cannot supply a router, recipient, arbitrary calldata or native gas value. The policy debits budget and consumes the source transaction hash and log index atomically for each wallet. The onchain contract protects against reuse of the same identifier. The Copy Engine verifies source provenance off-chain, so the executor remains trusted to submit genuine signals within the wallet’s bounds.
+- The primary wallet can call `revoke()`, remove the module owner, and withdraw directly on Base independent of Agentrail. Stop blocks the worker from submitting new orders. The onchain revoke is the authoritative cancellation when another executor or an in-flight transaction is involved.
 
 The no-argument constructor requires Base chain ID 8453 and the pinned Aerodrome router code hash and factory. The same code-hash and factory checks apply to every trade. The hosted preview reviews signals. Automatic submission is an opt-in mode of the operator-run copy worker, backed by the existing isolated Supabase journal.
 
@@ -173,7 +175,7 @@ The earlier fork creation transaction used the seven-market creation bytecode wi
 |---|---|---|
 | NVDAc BUY | 0.50 USDC → 0.00326318 NVDAc | `0x07935bd0e9e956f7836c201ee67b32b5fc290d008791e416b7305632ed5e9f26` |
 | NVDAc SELL with lost response and Postgres journal recovery | 0.00256176 NVDAc → 0.391751 USDC | `0xdc3ce823de1cec07bd8b0760d447a34e9c76967f529a1ec419d5a034377d4bcf` |
-| Primary owner revocation after Stop | — | `0x06c9ba11165c776a71ce95640db1482be07dd6c096a118f023546cc071c1a7eb` |
+| Primary owner revocation after Stop | n/a | `0x06c9ba11165c776a71ce95640db1482be07dd6c096a118f023546cc071c1a7eb` |
 | Primary owner USDC withdrawal | 0.891751 USDC | `0x99536accd9282feaff54dfca21d66408082c18ba268493cd23d8d380795b4398` |
 | Primary owner NVDAc withdrawal | 0.00070142 NVDAc | `0x2d1cf064be0a13625b94bfa702518cc34e395968ffadd26da4a65c245f55a5b7` |
 

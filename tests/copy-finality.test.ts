@@ -101,6 +101,10 @@ test("wait texts and the Start gate follow the finality level and a pending gran
   const steps = copySteps({ ...base, grantState: "expired", grantPending: true, finalityLevel: "latest" });
   assert.equal(steps.find(step => step.key === "finalize")?.label, "Confirming on Base, a few seconds");
   assert.equal(startBlockedReason(steps, "latest"), "Wait for the grant transaction to confirm.");
+  // Once copying runs, the wait step reads as done in both modes, even if the grant receipt still shows pending.
+  const runningLatest = copySteps({ ...base, running: true, grantState: "confirmed", grantPending: true, finalityLevel: "latest" });
+  assert.deepEqual(runningLatest.find(step => step.key === "finalize"), { key: "finalize", label: "Grant confirmed onchain", detail: undefined, state: "done" });
+  assert.equal(copySteps({ ...base, running: true, grantState: "confirmed", grantPending: false }).find(step => step.key === "finalize")?.label, "Grant finalized onchain");
   assert.equal(startBlockedReason(copySteps({ ...base, grantState: "expired", grantPending: true })), "Wait for the grant to finalize, about 15 minutes.");
   // Wallet & Account grant line, Stop message and registration texts: neutral in latest mode, unchanged in finalized mode.
   assert.equal(waitTexts("latest").grant, "Copy grant");

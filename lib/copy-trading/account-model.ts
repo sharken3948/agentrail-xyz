@@ -1,4 +1,5 @@
 import { encodeAbiParameters, encodeFunctionData, isAddressEqual, keccak256, parseAbi, stringToHex, type Address, type Hash, type Hex } from "viem";
+import { sameCallIgnoringAttribution, withBuilderSuffix } from "./builder-code";
 import { settlement } from "@/lib/b20/venues";
 import { copyExecutionFee, deployedCopyPolicy } from "@/lib/b20/copy-release";
 
@@ -104,7 +105,7 @@ export function ownerRequestId(request: UnsignedAccountRequest): Hash {
 export function matchesOwnerRequest(expected: UnsignedAccountRequest, actual: UnsignedAccountRequest) {
   return expected.action === actual.action && expected.chainId === actual.chainId &&
     isAddressEqual(expected.from, actual.from) && isAddressEqual(expected.to, actual.to) &&
-    isAddressEqual(expected.account, actual.account) && expected.data === actual.data && expected.value === actual.value &&
+    isAddressEqual(expected.account, actual.account) && sameCallIgnoringAttribution(expected.data, actual.data) && expected.value === actual.value &&
     expected.amountRaw === actual.amountRaw && expected.revokedIndex === actual.revokedIndex && expected.revokedOwner === actual.revokedOwner;
 }
 export const accountOwnerBytes = (owner: Address) => encodeAbiParameters([{ type: "address" }], [owner]);
@@ -130,7 +131,7 @@ export function buildPolicyRequest(account: TradingAccount, terms?: GrantTerms):
   const grant = terms && { executor: deployedCopyPolicy.executor, perOrder: BigInt(terms.perOrderRaw), total: BigInt(terms.totalRaw),
     expiry: BigInt(terms.expiry), install: terms.install, ...(terms.feeRaw !== undefined && { fee: BigInt(terms.feeRaw) }) };
   return { action: terms ? "grant" : "revoke-grant", chainId: accountChainId, from: account.owner, to: account.address,
-    account: account.address, amountRaw: null, value: "0x0", data: policyWalletCall(account, deployedCopyPolicy.address, grant),
+    account: account.address, amountRaw: null, value: "0x0", data: withBuilderSuffix(policyWalletCall(account, deployedCopyPolicy.address, grant)),
     ...(terms && { grant: terms }) };
 }
 
@@ -143,7 +144,12 @@ export function withdrawalCalldata(owner: Address, token: Address, amount: bigin
 export function buildAccountRequest(account: TradingAccount, action: "setup"): UnsignedAccountRequest;
 export function buildAccountRequest(account: TradingAccount, action: "fund" | "withdraw" | "withdraw-nvdac", amount: bigint): UnsignedAccountRequest;
 export function buildAccountRequest(account: TradingAccount, action: "revoke", index: bigint, removed: Hex): UnsignedAccountRequest;
-export function buildAccountRequest({ owner, address }: TradingAccount, action: Exclude<AccountAction, "grant" | "revoke-grant">, value?: bigint, removed?: Hex): UnsignedAccountRequest {
+export function buildAccountRequest(account: TradingAccount, action: Exclude<AccountAction, "grant" | "revoke-grant">, value?: bigint, removed?: Hex): UnsignedAccountRequest {
+  const request = unsuffixedAccountRequest(account, action, value, removed);
+  return { ...request, data: withBuilderSuffix(request.data) };
+}
+
+function unsuffixedAccountRequest({ owner, address }: TradingAccount, action: Exclude<AccountAction, "grant" | "revoke-grant">, value?: bigint, removed?: Hex): UnsignedAccountRequest {
   const amount = action === "fund" || action === "withdraw" || action === "withdraw-nvdac" ? value! : null;
   const base = { action, chainId: accountChainId, from: owner, account: address, value: "0x0", amountRaw: amount?.toString() ?? null } as const;
   switch (action) {

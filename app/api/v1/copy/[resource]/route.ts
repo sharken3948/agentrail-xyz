@@ -11,7 +11,10 @@ import { publicIngressAllowed } from "@/lib/storage/request-boundary";
 import { parseBaseAddress } from "@/lib/wallets/model";
 import { TradingAccountError } from "@/lib/copy-trading/accounts";
 import { policyIsOnlyExtraOwner, prepareFunding } from "@/lib/copy-trading/account-funding";
-import { allocationOverPilotMessage, allocationWithinPilot, lastSourceTradeAt, waitTexts } from "@/lib/copy-trading/copy-guide";
+import { allocationOverPilotMessage, allocationWithinPilot, isDemoAgent, lastSourceTradeAt, waitTexts } from "@/lib/copy-trading/copy-guide";
+import { prepareTrader } from "@/lib/copy-trading/trader-prepare";
+import { walletSnapshot } from "@/lib/performance/local-snapshot";
+import { copyableTrader, nvdaTradesOnRecord } from "@/lib/copy-trading/copyable";
 import { monitorClient } from "@/lib/copy-trading/monitor";
 import { cookieName } from "@/lib/copy-trading/auth";
 import { activationReason, executionBusy, fundingDisabledReason, parseAllocation, reviewQuote } from "@/lib/copy-trading/model";
@@ -23,6 +26,7 @@ import type { StrategyRecord } from "@/lib/copy-trading/model";
 import type { TradingAccount } from "@/lib/copy-trading/account-model";
 import { traderDirectory } from "@/lib/copy-trading/traders";
 import { finalityLevel } from "@/lib/copy-trading/finality";
+import { describeRouteError } from "@/lib/copy-trading/route-errors";
 
 export const maxDuration = 25;
 const walletFunding = copyWebEnabled(deployment);
@@ -34,6 +38,8 @@ async function strategyView(wallet: string, record: StrategyRecord | null, brows
   const source = record?.strategy.trader ? await getMonitor(record.strategy.trader).catch(() => null) : null;
   return { wallet, strategy: record?.strategy ?? null, execution: record?.execution ?? null, workerReady, workerCapacityFull,
     lastSourceTradeAt: lastSourceTradeAt(source?.trades), finalityLevel: finalityLevel(),
+    // From the monitor row already read above: Start needs "checked", so the page can say why before the click.
+    sourceStatus: source?.status ?? null,
     liveTrading: workerReady && record?.execution?.status === "running" && record.execution.expiresAt > Date.now(),
     storage: pilot.mode };
 }
@@ -41,6 +47,8 @@ async function strategyView(wallet: string, record: StrategyRecord | null, brows
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const reply = (body: unknown, status = 200, extra?: Record<string, string>) => Response.json(body, { status, headers: { ...headers, ...extra } });
 const fail = (status: number, error: string, extra?: Record<string, string>) => reply({ error }, status, extra);
+// Start failures carry a stable code so the page can explain them in plain words next to the Start button.
+const startFail = (status: number, error: string, code: string) => reply({ error, code }, status);
 const limited = (retry: number) => fail(429, "Request limit reached. Try again shortly.", { "Retry-After": String(retry) });
 const usTradingBlock = "Trading is not available in the US.";
 const capacityFull = "All copy slots are in use. Try again when a running strategy stops or its grant expires.";
@@ -127,12 +135,14 @@ async function respond(request: Request, resource: string) {
         return reply({ ok: true });
       }
       if (request.method === "GET") {
-        if (resource === "traders") return reply({ ...traderDirectory,
+        // Only traders with at least one NVDAc trade on record are offered; the rest are counted, not listed.
+        if (resource === "traders") return reply({ ...traderDirectory, traders: traderDirectory.traders.filter(trader => copyableTrader(trader.wallet)),
+          notShownWithoutNvda: traderDirectory.traders.filter(trader => !copyableTrader(trader.wallet)).length,
           releaseMarket: { ...copyReleaseMarket, deployedPolicy: deployedCopyPolicy, assets: copyReleaseAssets } });
         if (resource === "trader-eligibility") {
           const trader = parseBaseAddress(new URL(request.url).searchParams.get("wallet"));
           if (!trader) return fail(400, "Choose a valid Base trader wallet.");
-          return reply({ eligible: Boolean(await eligibleTrader(trader)) });
+          return reply({ eligible: Boolean(await eligibleTrader(trader)), copyable: copyableTrader(trader, await getMonitor(trader)) });
         }
         const record = await strategies.read(session.wallet);
         if (resource === "strategy") return reply(await strategyView(session.wallet, record, access.channel === "browser"));
@@ -232,8 +242,21 @@ async function respond(request: Request, resource: string) {
         const current = await getMonitor(target);
         const id = current?.agentId ?? (supplied ?? undefined)?.toString() ?? eligible?.agentIds[0];
         if (!id || !eligible && supplied === null ||
-            eligible && (!record || record.strategy.status !== "monitoring" || record.strategy.trader !== target.toLowerCase())) {
+            eligible && (!record || record.strategy.trader !== target.toLowerCase() || !(record.strategy.status === "monitoring" ||
+              // Prepare before Start checks the saved trader without setting the strategy to monitoring, which would block the grant.
+              data?.prepare === true && (record.strategy.status === "draft" || record.strategy.status === "paused")))) {
           return fail(409, "Start monitoring this trader in My Copy Trading, or supply the ERC-8004 ID for a new wallet.");
+        }
+        if (data?.prepare === true) {
+          // Prepare before Start: only Explore snapshot traders and the demo agent, one guarded scan, never an arbitrary wallet.
+          if (supplied !== null || registrationBlock !== undefined) return fail(400, "Prepare takes only a listed trader wallet.");
+          const snapshot = walletSnapshot.lookup(target)?.performance?.trades;
+          const listed = Boolean(snapshot?.length) || isDemoAgent(target);
+          const nvdaTrades = nvdaTradesOnRecord(target, current);
+          const prepared = await prepareTrader(pilot.store, target, { listed, nvdaTrades, current,
+            scan: () => refreshCopySource(target, id, current) });
+          return reply({ prepare: { code: prepared.code, ...(prepared.retryAt && { retryAt: prepared.retryAt }), ...(prepared.cached && { cached: true }) },
+            sourceStatus: prepared.monitor?.status ?? current?.status ?? null });
         }
         try {
           const result = await refreshCopySource(target, id, current, false,
@@ -255,17 +278,17 @@ async function respond(request: Request, resource: string) {
 
 async function startCopy(owner: NonNullable<ReturnType<typeof parseBaseAddress>>, revision: number) {
   const identity = copyWorkerIdentity();
-  if (!walletFunding || !identity || !await workerLifecycle.ready(identity)) return fail(409, "The verified copy worker is unavailable.");
+  if (!walletFunding || !identity || !await workerLifecycle.ready(identity)) return startFail(409, "The verified copy worker is unavailable.", "worker-unavailable");
   const budget = await accountAdmission();
   if (!budget.release) return limited(budget.retry);
   try {
     const [record, bound] = await Promise.all([strategies.read(owner), tradingAccounts.read(owner)]);
     if (!record || record.strategy.revision !== revision || !bound || executionBusy(record.execution)) {
-      return fail(409, "Verify your trading account and refresh the saved strategy.");
+      return startFail(409, "Verify your trading account and refresh the saved strategy.", "strategy-changed");
     }
     const source = parseBaseAddress(record.strategy.trader);
     if (!source || !await eligibleTrader(source) || (await getMonitor(source))?.status !== "checked") {
-      return fail(409, "Check source activity before starting Copy Trading.");
+      return startFail(409, "Check source activity before starting Copy Trading.", "source-unchecked");
     }
     const signal = AbortSignal.timeout(10_000);
     const rpc = monitorClient(signal) ?? createBaseRpc(signal);
@@ -276,20 +299,20 @@ async function startCopy(owner: NonNullable<ReturnType<typeof parseBaseAddress>>
     const grant = liveGrant(latest, record.strategy);
     if ((finalized && grant.grantVersion !== liveGrant(finalized, record.strategy).grantVersion) ||
         BigInt(latest.snapshot.balanceRaw) < BigInt(record.strategy.allocationRaw)) {
-      return fail(409, instant ? "Wait for the grant transaction to confirm and fund the saved USDC allocation before starting."
-        : "Wait for the grant to finalize and fund the saved USDC allocation before starting.");
+      return startFail(409, instant ? "Wait for the grant transaction to confirm and fund the saved USDC allocation before starting."
+        : "Wait for the grant to finalize and fund the saved USDC allocation before starting.", "fund-or-grant-pending");
     }
     // The fee was paid in the grant batch. Start only for a settled grant prepared here with its fee.
     // Reconcile pending receipts here, so Start never depends on the browser having polled them first.
     await ownerReceipts.refresh(owner, rpc).catch(() => true);
     const [, expiry, perOrder, total] = latest.grant;
     if (!await ownerReceipts.paidGrant(owner, { expiry: BigInt(expiry), perOrder: BigInt(perOrder), total: BigInt(total) })) {
-      return fail(409, instant ? "Authorize NVDAc copying here, with its execution fee, and wait for the grant transaction to confirm before starting."
-        : "Authorize NVDAc copying here, with its execution fee, and wait for Base finality before starting.");
+      return startFail(409, instant ? "Authorize NVDAc copying here, with its execution fee, and wait for the grant transaction to confirm before starting."
+        : "Authorize NVDAc copying here, with its execution fee, and wait for Base finality before starting.", "grant-unpaid");
     }
     if (await workerLifecycle.full(owner)) return reply({ error: capacityFull, code: "worker-capacity-full" }, 409);
     const started = await queueOwnerExecution(workerLifecycle, strategies, owner, revision, grant);
-    if (!started) return fail(409, "The strategy changed, is already queued, or the worker is at capacity.");
+    if (!started) return startFail(409, "The strategy changed, is already queued, or the worker is at capacity.", "start-conflict");
     return reply(await strategyView(owner, started, true), 202);
   } catch (error) {
     if (error instanceof TradingAccountError) return fail(error.status, error.message);
@@ -370,6 +393,7 @@ async function accountResponse(request: Request, owner: NonNullable<ReturnType<t
     return fail(400, "Unsupported account action.");
   } catch (error) {
     if (error instanceof TradingAccountError) return fail(error.status, error.message);
+    if (request.method === "GET") console.error("Copy account read failed", describeRouteError(error));
     return fail(503, "Base could not verify this account action. No transaction was requested.");
   } finally { if (!releaseScheduled) await release(); }
 

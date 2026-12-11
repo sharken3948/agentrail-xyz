@@ -40,4 +40,4 @@ Both reports had 415 available opening balances and 435 target balances. All 415
 
 **Fully reconciled incremental refresh.** Keep the existing contract for complete inventory reconciliation and atomic checkpoint publication. Its scope and pricing should follow its own capacity and failure policy. A report with missing opening balances cannot fulfill that contract.
 
-Before enabling USDC payments, run both offers in isolated staging with active and quiet controls, separated report and refresh fulfillment terms, measured provider and worker costs, observed index freshness, and the approved non-value x402/refund rehearsal. Set separate quotas and customer-visible refund conditions. Review the existing [production-readiness checklist](wallet-refresh-readiness.md).
+Before enabling USDC payments, run both offers in isolated staging with active and quiet controls, separated report and refresh fulfillment terms, measured provider and worker costs, observed index freshness, and the approved non-value x402/refund rehearsal. Set separate quotas and customer-visible refund conditions.

@@ -22,7 +22,7 @@ import { pilotBalance } from "./pilot-executor";
 import { aerodromeSlipstream } from "@/lib/b20/venues";
 import { executionBusy, type StrategyRecord } from "./model";
 import { createOwnerReceipts } from "./owner-receipts";
-import { copyAdmissionLimits, finalityLevel, monitorReuseMs } from "./finality";
+import { copyAdmissionLimits, copyUserAdmissionLimits, finalityLevel, monitorReuseMs } from "./finality";
 import { createWorkerLifecycle } from "./worker-lifecycle";
 import type { Monitor } from "./monitor";
 
@@ -34,7 +34,7 @@ const limits = copyAdmissionLimits();
 export const monitorAdmission = createAdmission(pilot.store, "copy-monitor", limits.monitor);
 export const accountAdmission = createAdmission(pilot.store, "copy-account", limits.account);
 export const userAdmission = (wallet: string) => createAdmission(pilot.store, "copy-user:" + wallet.toLowerCase(),
-  { requestsPerMinute: 30, concurrency: 3, leaseMs: 25_000 })();
+  copyUserAdmissionLimits)();
 export const copyAuth = createCopyAuth(pilot.store);
 export const strategies = createStrategies(pilot.store);
 export const tradingAccounts = createTradingAccounts(pilot.store);

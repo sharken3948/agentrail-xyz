@@ -6,10 +6,10 @@ export const metadata = { title: "AI Agent API" };
 const endpoints = [
   ["POST /challenge", "Supply a Base wallet and channel: agent. Sign the returned message with that wallet."],
   ["POST /session", "Send nonce, signature and channel: agent. Use the one-hour token in the Authorization bearer header."],
-  ["GET /traders", "Read the historical verified trader directory and its block range."],
+  ["GET /traders", "Read the traders offered for copying (at least one NVDAc trade on record), their snapshot block range, and how many verified traders are not shown."],
   ["GET /strategy", "Read the wallet’s strategy and revision."],
   ["POST /strategy", "Save trader, allocation (up to 2 USDC) and tradeLimit, or supply action: monitor, pause or stop. Include the current revision, or 0 when creating."],
-  ["POST /monitor", "Supply wallet to check the active strategy’s source. For a new source, also supply agentId to check eligibility."],
+  ["POST /monitor", "Supply wallet to check the saved strategy’s trader. Add prepare: true for the one guarded check before Start (listed traders only, with a cooldown and a daily limit). For a new source, supply agentId to check eligibility."],
   ["GET /account", "Read the session wallet’s trading account association, ownership, balances and verified funding status. Account changes and unsigned transaction review use the connected-wallet interface."],
   ["GET /positions", "Read the authenticated primary wallet’s Base USDC balance and copy-portfolio status."],
   ["GET /review", "Evaluate the next verified BUY or SELL. Returns a strategy decision and a fresh market quote when available. No transaction is submitted."],

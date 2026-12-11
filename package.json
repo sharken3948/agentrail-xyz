@@ -1,5 +1,6 @@
 {
   "name": "agentrail",
+  "description": "Copy the NVDAc trades of verified ERC-8004 traders on Base Mainnet from your own Smart Wallet, within signed limits. Beta.",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -23,7 +24,8 @@
     "@fontsource-variable/inter": "^5.2.0",
     "viem": "^2.0.0",
     "server-only": "^0.0.1",
-    "postgres": "4.1.1"
+    "postgres": "4.1.1",
+    "ox": "0.14.67"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",

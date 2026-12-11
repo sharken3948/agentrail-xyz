@@ -84,4 +84,4 @@ Errors use `{"version":"v1","error":{"code":"INVALID_QUERY","message":"…"}}`. 
 
 Verified scope inherits the Phase 7 proof model for supported isolated Slipstream B20/USDC fills. Split routes, alternate settlement, liquidity actions, and unsupported attribution can remain unclassified. Wallet addresses can be queried independently of ERC-8004. The response provides reconciliation evidence without PnL, reputation, or payment functionality.
 
-See the [Phase 9 reliability report](b20-reconciliation-reliability.md) for validation status, RPC budgeting, and requirements for a supervised pilot.
+A supervised pilot needs a separate reliability review of validation status and RPC budgeting.

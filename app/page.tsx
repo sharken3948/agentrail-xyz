@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChartNoAxesCombined, Radio, ShieldCheck, Wallet } from "lucide-react";
 import { TraderCards } from "@/components/trader-cards";
 import { traderDirectory } from "@/lib/copy-trading/traders";
+import { copyableTrader } from "@/lib/copy-trading/copyable";
 
 export default function OverviewPage() {
   return <div className="product">
@@ -28,7 +29,7 @@ export default function OverviewPage() {
     <section className="copy-section">
       <div className="copy-section-head"><div><h2>Explore verified traders</h2><p>Most verified trades in the historical dataset</p></div>
         <Link href="/traders" className="text-link">View all traders <ArrowRight size={16} /></Link></div>
-      <TraderCards traders={traderDirectory.traders.slice(0, 3)} />
+      <TraderCards traders={traderDirectory.traders.filter(trader => copyableTrader(trader.wallet)).slice(0, 3)} />
     </section>
   </div>;
 }

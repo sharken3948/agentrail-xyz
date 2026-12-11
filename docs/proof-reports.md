@@ -6,7 +6,7 @@ The reviewed sample for wallet `0x03a76CD88814C9fcF57d12D7C1c0E2969E613e31` reco
 
 ## Generate, consume, and inspect
 
-For integrations that require explicit live block bounds, use the [Phase 13 agent API and examples](proof-api-pilot.md).
+Integrations that require explicit live block bounds can use the Proof Report API.
 
 ```bash
 curl --silent --show-error http://localhost:3000/api/v1/proof-reports \
@@ -30,7 +30,7 @@ The verifier works offline. It validates the schema, required settlement and log
 
 To reproduce the digest elsewhere, serialize only `report` to compact JSON. Recursively sort object keys by UTF-16 code-unit order, retain array order, use ECMAScript JSON escaping and finite number formatting, and hash the exact UTF-8 bytes with SHA-256. Encode the digest as 64 lowercase hexadecimal characters. The included TypeScript verifier implements this serialization. The generation time participates in the digest, so a new capture can produce a new URL even when observations are unchanged.
 
-A matching digest binds bytes to a known snapshot. Anyone can hash replacement content. The digest carries no issuer signature or RPC attestation. Completeness requires independent replay and may remain unknown even when two providers agree. Phase 11 stores only the timestamp, method, optional Base block, and signed-claim fields. Ownership signature bytes are ephemeral, so the snapshot records the local verifier's result and cannot reproduce that original signature check. ERC-8004 association is a separate on-chain observation.
+A matching digest binds bytes to a known snapshot. Anyone can hash replacement content. The digest carries no issuer signature or RPC attestation. Completeness requires independent replay and may remain unknown even when two providers agree. Phase 11 stores only the timestamp, method, optional Base block, and signed-claim fields. Ownership signature bytes are ephemeral, so the snapshot records the local verifier's result and cannot reproduce that original signature check. ERC-8004 association is a separate onchain observation.
 
 ## Local and hosted limits
 
